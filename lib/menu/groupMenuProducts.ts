@@ -1,7 +1,7 @@
-import type { ICategory, IProduct, IProductGroup } from "@/types/menu"
+import type { ICategory, IProductSummary, IProductGroup } from "@/types/menu/menu"
 
 export const groupMenuProducts = (
-  products: IProduct[],
+  products: IProductSummary[],
   categories: ICategory[]
 ): IProductGroup[] => {
   return categories

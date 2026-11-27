@@ -1,0 +1,120 @@
+/* reserves the measured persistent panel height and a gap below transient notifications. */
+
+body:has([data-slot="pending-order-notice"]) [data-sonner-toaster][data-y-position="bottom"] {
+  bottom: calc(var(--offset-bottom) + var(--order-notice-height, 128px) + 12px);
+}
+
+.order-sheet,
+.notice-side-sheet {
+  translate: 0 0;
+  transition: translate var(--drawer-motion-duration) var(--drawer-motion-easing);
+}
+
+.notification-slide-in {
+  animation: notification-slide-in var(--drawer-motion-duration) var(--drawer-motion-easing) both;
+}
+
+.confirmation-bell {
+  transform-origin: 50% 15%;
+  animation: confirmation-bell-ring 2.8s ease-in-out infinite;
+}
+
+@keyframes confirmation-bell-ring {
+  0%,
+  20%,
+  100% {
+    transform: rotate(0);
+  }
+  3%,
+  9% {
+    transform: rotate(-16deg);
+  }
+  6%,
+  12% {
+    transform: rotate(16deg);
+  }
+  15% {
+    transform: rotate(-8deg);
+  }
+  18% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes notification-slide-in {
+  from {
+    transform: translateY(1.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.order-sheet[data-starting-style],
+.order-sheet[data-ending-style],
+.notice-side-sheet[data-side="right"][data-starting-style],
+.notice-side-sheet[data-side="right"][data-ending-style] {
+  opacity: 1;
+  translate: 100% 0;
+}
+
+.notice-side-sheet[data-side="left"][data-starting-style],
+.notice-side-sheet[data-side="left"][data-ending-style] {
+  opacity: 1;
+  translate: -100% 0;
+}
+
+/* matches the sheet width and preserves the original notification gutter. */
+
+@media (min-width: 640px) {
+  body:has([data-slot="sheet-content"][data-side="right"][data-open]) [data-sonner-toaster] {
+    right: calc(28rem + 32px);
+    width: min(356px, calc(100vw - 28rem - 48px));
+  }
+  body:has([data-slot="sheet-content"][data-side="right"][data-open]) [data-sonner-toast] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .order-sheet {
+    inset: auto 0 0;
+    height: 90dvh;
+    max-height: 90dvh;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .order-sheet[data-starting-style],
+  .order-sheet[data-ending-style] {
+    translate: 0 100%;
+  }
+
+  body:has([data-slot="pending-order-notice"]) [data-sonner-toaster][data-y-position="bottom"] {
+    bottom: calc(var(--mobile-offset-bottom) + var(--order-notice-height, 128px) + 12px);
+  }
+
+  .order-notification-dock[data-compact] {
+    right: 8px;
+    bottom: calc(90dvh + 6px);
+  }
+
+  body:has(.order-notification-dock[data-compact]) [data-sonner-toaster][data-y-position="bottom"] {
+    bottom: var(--mobile-offset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmation-bell {
+    animation: none;
+  }
+  .notification-slide-in {
+    animation: none;
+  }
+  .order-sheet,
+  .notice-side-sheet {
+    transition: none;
+  }
+}

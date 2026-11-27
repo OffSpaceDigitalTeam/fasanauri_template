@@ -1,0 +1,19 @@
+.media-zoom {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-zoom {
+    transition: scale 250ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  :is(.group\/card, .group\/button):is(:focus-visible, :has(:focus-visible)) .media-zoom {
+    scale: 1.04;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.group\/card, .group\/button):hover .media-zoom {
+    scale: 1.04;
+  }
+}

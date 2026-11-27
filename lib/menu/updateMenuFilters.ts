@@ -1,10 +1,12 @@
-import type { IMenuFilters } from "@/types/menu"
+import type { IMenuFilters } from "@/types/menu/menu"
 
 export const updateMenuFilters = (
-  changes: Partial<Pick<IMenuFilters, "category" | "search" | "place">>,
+  changes: Partial<Pick<IMenuFilters, "category" | "search">>,
   mode: "push" | "replace" = "replace"
 ): void => {
-  const next = new URLSearchParams(window.location.search)
+  const current = new URLSearchParams(window.location.search)
+  const next = new URLSearchParams(current)
+
   for (const [key, value] of Object.entries(changes)) {
     if (value) {
       next.set(key, value)
@@ -12,15 +14,22 @@ export const updateMenuFilters = (
       next.delete(key)
     }
   }
-  if (next.toString() === new URLSearchParams(window.location.search).toString()) {
+
+  if (next.toString() === current.toString()) {
     return
   }
-  next.delete("cursor")
+
+  if ("category" in changes || "search" in changes) {
+    next.delete("page")
+  }
+
   const url = `${window.location.pathname}${next.size ? `?${next}` : ""}`
+
   if (mode === "push") {
     window.history.pushState(null, "", url)
   } else {
     window.history.replaceState(null, "", url)
   }
+
   window.scrollTo({ top: 0, behavior: "instant" })
 }

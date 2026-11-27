@@ -1,5 +1,6 @@
+import { getCartLineUnitPrice } from "@/lib/cart/getCartLineUnitPrice"
 import type { ICartLine } from "@/types/cart"
 
 export const getCartTotal = (lines: ICartLine[]): number => {
-  return lines.reduce((total, line) => total + line.product.priceMinor * line.quantity, 0)
+  return lines.reduce((total, line) => total + getCartLineUnitPrice(line) * line.quantity, 0)
 }

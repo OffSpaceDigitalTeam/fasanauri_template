@@ -1,8 +1,9 @@
 import type { ReactElement } from "react"
-import type { TShareNetwork } from "@/types/menuSharing"
+import type { TShareNetwork } from "@/types/menu/menuSharing"
+import type { TPlaceSocialNetwork } from "@/types/placeDetails"
 
 interface IProps {
-  network: TShareNetwork
+  network: TShareNetwork | TPlaceSocialNetwork
 }
 
 // shared brand artwork is used by footer and sharing links, application controls remain Lucide.
@@ -16,6 +17,33 @@ const SocialIcon = ({ network }: IProps): ReactElement => {
     >
       {network === "facebook" && (
         <path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8H18V2.4A22 22 0 0 0 15.4 2C12.8 2 11 3.6 11 6.6v2.9H8V13h3v9z" />
+      )}
+      {network === "instagram" && (
+        <>
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+          <circle
+            cx="12"
+            cy="12"
+            r="4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r="1"
+          />
+        </>
       )}
       {network === "twitter" && (
         <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l8.2-9.4L.8 2h6.5l5.8 7.7L18.9 2Zm-1.1 18h1.8L6.3 3.9H4.4L17.8 20Z" />

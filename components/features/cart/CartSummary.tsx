@@ -3,7 +3,7 @@
 import type { ReactElement } from "react"
 
 import { useLocale, useTranslations } from "next-intl"
-import { useCart } from "@/hooks/useCart"
+import { useCart } from "@/hooks/cart/useCart"
 import { formatPrice } from "@/lib/formatPrice"
 
 const CartSummary = (): ReactElement => {

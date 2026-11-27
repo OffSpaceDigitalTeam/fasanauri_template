@@ -4,10 +4,10 @@ import { Suspense } from "react"
 import InitialMenu from "@/components/features/menu/InitialMenu"
 import MenuLoading from "@/components/features/menu/MenuLoading"
 
-const HomePage = (): ReactElement => {
+const HomePage = ({ searchParams }: PageProps<"/[locale]">): ReactElement => {
   return (
     <Suspense fallback={<MenuLoading />}>
-      <InitialMenu />
+      <InitialMenu searchParams={searchParams} />
     </Suspense>
   )
 }

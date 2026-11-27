@@ -1,3 +1,3 @@
-import CheckoutContent from "@/components/features/checkout/CheckoutContent"
+import CheckoutLoading from "@/components/features/checkout/CheckoutLoading"
 
-export default CheckoutContent
+export default CheckoutLoading

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { getCategoryScrollDistance } from "@/lib/menu/getCategoryScrollDistance"
-import type { ICategoryScrollMeasurements } from "@/types/categoryCarousel"
+import type { ICategoryScrollMeasurements } from "@/types/menu/categoryCarousel"
 
 const measurements = (
   overrides: Partial<ICategoryScrollMeasurements> = {}
@@ -65,6 +65,7 @@ test("an aligned edge advances to the adjacent hidden card including its gap", (
       { left: 312, right: 412 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(aligned, "left"), 104)
   assert.equal(getCategoryScrollDistance(aligned, "right"), -104)
 })
@@ -79,6 +80,7 @@ test("card widths and viewport offsets determine the distance", () => {
       { left: 365, right: 489 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(variable, "left"), 163)
   assert.equal(getCategoryScrollDistance(variable, "right"), -189)
   const shifted = {
@@ -86,6 +88,7 @@ test("card widths and viewport offsets determine the distance", () => {
     viewport: { left: 75, right: 375 },
     slides: variable.slides.map((slide) => ({ left: slide.left + 75, right: slide.right + 75 })),
   }
+
   assert.equal(getCategoryScrollDistance(shifted, "left"), 163)
   assert.equal(getCategoryScrollDistance(shifted, "right"), -189)
 })
@@ -103,6 +106,7 @@ test("rapid presses queue cards and direction changes use the currently visible 
       { left: 376, right: 476 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(pending, "right"), -104)
   const mirrored = {
     ...pending,
@@ -113,6 +117,7 @@ test("rapid presses queue cards and direction changes use the currently visible 
       right: 300 - slide.left,
     })),
   }
+
   assert.equal(getCategoryScrollDistance(mirrored, "left"), 104)
   assert.equal(getCategoryScrollDistance({ ...pending, useTarget: false }, "left"), 112)
 })
@@ -127,6 +132,7 @@ test("reversing at an already visible boundary cancels the pending opposite move
       { left: 208, right: 308 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(starting, "left"), 104)
 })
 
@@ -142,6 +148,7 @@ test("arrow presses after a free drag replace momentum with the closest visible 
       { left: 376, right: 476 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(dragging, "right"), 64)
   assert.equal(getCategoryScrollDistance(dragging, "left"), 280)
 })
@@ -158,6 +165,7 @@ test("scroll bounds, fitted lists, and empty lists do not overscroll", () => {
     target: 0,
     min: 0,
   })
+
   for (const direction of ["left", "right"] as const) {
     assert.equal(getCategoryScrollDistance(fitted, direction), 0)
     assert.equal(getCategoryScrollDistance(measurements({ slides: [] }), direction), 0)
@@ -171,6 +179,7 @@ test("subpixel edge differences do not cause tiny repeated scrolls", () => {
       { left: 200.5, right: 300.5 },
     ],
   })
+
   assert.equal(getCategoryScrollDistance(rounded, "left"), 0)
   assert.equal(getCategoryScrollDistance(rounded, "right"), 0)
 })

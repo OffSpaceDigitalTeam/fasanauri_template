@@ -35,6 +35,7 @@ test("rapid theme changes share one transition window and restore component tran
       setTimeout: (callback: () => void): number => {
         nextTimer += 1
         timers.set(nextTimer, callback)
+
         return nextTimer
       },
     },
@@ -48,6 +49,7 @@ test("rapid theme changes share one transition window and restore component tran
     assert.equal(classes.has("theme-changing"), true)
     changes += 1
   }
+
   transitionTheme(apply)
   transitionTheme(apply)
   assert.equal(changes, 2)

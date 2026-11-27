@@ -5,7 +5,7 @@ import { createTranslator } from "next-intl"
 import { LOCALES, NOTIFICATION_BROWSER_GUIDES } from "@/constants"
 import { getLocaleMessages } from "@/lib/i18n/getLocaleMessages"
 
-test("client and server message registry resolves product fallback and share actions in every locale", () => {
+test("client and server message registry resolves customer actions in every locale", () => {
   for (const locale of LOCALES) {
     const messages = getLocaleMessages(locale)
     const t = createTranslator({
@@ -15,8 +15,8 @@ test("client and server message registry resolves product fallback and share act
         throw error
       },
     })
+
     for (const key of [
-      "Menu.descriptionFallback",
       "Menu.productUnavailable",
       "Menu.productUnavailableDescription",
       "Share.facebookTooltip",
@@ -27,11 +27,20 @@ test("client and server message registry resolves product fallback and share act
       "Share.close",
       "Common.toggleTheme",
       "Checkout.namePlaceholder",
+      "Checkout.selectionUnavailable",
       "Checkout.summary",
       "Errors.back",
       "Checkout.addressPlaceholder",
       "Checkout.phoneCountry",
       "Information.gallery",
+      "Information.openNow",
+      "Information.closed",
+      "Information.facebook",
+      "Information.instagram",
+      "Information.wifi",
+      "Information.parking",
+      "Information.outdoorSeating",
+      "Information.accessible",
       "Information.facilitiesPlaceholder",
       "Places.loading",
       "Menu.addToCart",
@@ -67,15 +76,13 @@ test("client and server message registry resolves product fallback and share act
       assert.ok(translation.trim().length > 0)
       assert.notEqual(translation, key)
     }
-    assert.notEqual(
-      messages.Menu.descriptionFallback,
-      getLocaleMessages(locale === "en" ? "ka" : "en").Menu.descriptionFallback
-    )
+
     assert.ok(t("Menu.unitPrice", { price: "24.99 ₾" }).includes("24.99 ₾"))
     assert.ok(t("PendingOrders.expandNotice", { label: "Order 1" }).includes("Order 1"))
     assert.ok(
       t("PendingOrders.confirmationPosition", { current: 1, total: 2, count: 1 }).includes("1/2")
     )
+
     for (const guide of Object.values(NOTIFICATION_BROWSER_GUIDES)) {
       assert.ok(t(`PendingOrders.${guide.first}`).trim().length > 0)
       assert.ok(t(`PendingOrders.${guide.second}`).trim().length > 0)
@@ -85,6 +92,7 @@ test("client and server message registry resolves product fallback and share act
         }).trim().length > 0
       )
     }
+
     assert.ok(t("PendingOrders.notificationsReturnStep").trim().length > 0)
     assert.ok(t("PendingOrders.notificationsBrowserHelp").trim().length > 0)
   }

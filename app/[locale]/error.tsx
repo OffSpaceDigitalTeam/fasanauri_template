@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react"
 
-import ErrorState from "@/components/shared/ErrorState"
+import ErrorState from "@/components/shared/errors/ErrorState"
 
 interface IProps {
   error: unknown

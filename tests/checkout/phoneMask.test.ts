@@ -20,12 +20,14 @@ test("Georgian digits replace the mask in fixed groups through every partial ent
     "555 12 34 5X",
     "555 12 34 56",
   ]
+
   for (let length = 0; length <= digits.length; length++) {
     assert.equal(
       formatPhoneDigits("GE", digits.slice(0, length)) + getPhoneMask("GE", length),
       expected[length]
     )
   }
+
   assert.equal(formatPhoneDigits("US", "2015550123"), "201 555 0123")
   assert.equal(formatPhoneDigits("RU", "9123456789"), "912 345 67 89")
 })
@@ -72,6 +74,7 @@ test("phone input accepts exactly one digit per mask position for typing, paste,
       caret: limit + 1,
       inputType: "insertText",
     }
+
     assert.deepEqual(getPhoneEdit(edit), {
       digits: full,
       caret: formatPhoneDigits(country, full).length,
@@ -79,6 +82,7 @@ test("phone input accepts exactly one digit per mask position for typing, paste,
     assert.equal(getPhoneDigits(country, `${full}123456789`), full)
     assert.equal(getPhoneDigits(country, formatPhoneDigits(country, full)), full)
   }
+
   assert.equal(getPhoneDigits("GE", "2015550123"), "201555012")
   assert.equal(getPhoneDigits("AM", "555123456"), "55512345")
   assert.equal(formatPhoneDigits("GE", "5551234567"), "555 12 34 56")

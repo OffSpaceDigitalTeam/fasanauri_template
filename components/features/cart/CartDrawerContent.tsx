@@ -4,20 +4,21 @@ import type { ReactElement } from "react"
 
 import { useTranslations } from "next-intl"
 
-import CartItems from "@/components/features/cart/CartItems"
+import CartItems from "@/components/features/cart/items/CartItems"
 import CartSummary from "@/components/features/cart/CartSummary"
-import PendingOrders from "@/components/features/cart/PendingOrders"
-import CtaPattern from "@/components/shared/CtaPattern"
+import PendingOrders from "@/components/features/orders/history/PendingOrders"
+import CtaPattern from "@/components/shared/media/CtaPattern"
 import { buttonVariants } from "@/components/ui/button"
 import { SheetFooter } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsIndicator, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useCart } from "@/hooks/useCart"
-import { Link } from "@/i18n/navigation"
+import { useCart } from "@/hooks/cart/useCart"
+import PlaceLink from "@/components/shared/navigation/PlaceLink"
 
 const CartDrawerContent = (): ReactElement => {
   const t = useTranslations("Cart")
   const pending = useTranslations("PendingOrders")
   const count = useCart((state) => state.count)
+  const placeId = useCart((state) => state.lines[0]?.product.locationId)
   const ready = useCart((state) => state.ready)
   const cartTab = useCart((state) => state.cartTab)
   const setCartTab = useCart((state) => state.setCartTab)
@@ -82,15 +83,16 @@ const CartDrawerContent = (): ReactElement => {
         <SheetFooter className="shrink-0 border-t p-4">
           <CartSummary />
           {count > 0 && (
-            <Link
+            <PlaceLink
               href="/checkout"
+              placeId={placeId}
               onClick={close}
               className={buttonVariants({ className: "relative isolate h-11 overflow-hidden" })}
               aria-disabled={!ready}
             >
               <CtaPattern />
               {t("checkout")}
-            </Link>
+            </PlaceLink>
           )}
         </SheetFooter>
       </TabsContent>

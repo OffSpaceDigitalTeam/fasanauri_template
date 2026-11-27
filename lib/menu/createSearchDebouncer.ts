@@ -1,5 +1,5 @@
 import { SEARCH_DEBOUNCE_MS } from "@/constants"
-import type { ISearchDebouncer } from "@/types/menu"
+import type { ISearchDebouncer } from "@/types/menu/menu"
 
 export const createSearchDebouncer = (commit: (value: string) => void): ISearchDebouncer => {
   let timer: ReturnType<typeof setTimeout> | null = null
@@ -9,6 +9,7 @@ export const createSearchDebouncer = (commit: (value: string) => void): ISearchD
       timer = null
     }
   }
+
   const schedule = (value: string): void => {
     cancel()
     timer = setTimeout(() => {
@@ -16,6 +17,7 @@ export const createSearchDebouncer = (commit: (value: string) => void): ISearchD
       commit(value)
     }, SEARCH_DEBOUNCE_MS)
   }
+
   const flush = (value: string): void => {
     cancel()
     commit(value)

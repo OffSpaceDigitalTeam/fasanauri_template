@@ -6,7 +6,7 @@ import type { ReactElement } from "react"
 
 interface IProps {
   title: string
-  count: number
+  count?: number
   loading: boolean
   error: boolean
 }
@@ -21,13 +21,16 @@ const MenuHeading = ({ title, count, loading, error }: IProps): ReactElement => 
         {title}
       </h1>
       {loading ? (
-        <Skeleton
+        <div
           role="status"
           aria-label={t("loading")}
-          className="h-5 w-8 self-center sm:h-6"
-        />
+          className="product-skeleton self-center"
+        >
+          <Skeleton className="h-5 w-8 sm:h-6" />
+        </div>
       ) : (
-        !error && (
+        !error &&
+        count !== undefined && (
           <span
             aria-live="polite"
             aria-label={t("results", { count })}

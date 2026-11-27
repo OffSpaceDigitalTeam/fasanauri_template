@@ -1,0 +1,29 @@
+import assert from "node:assert/strict"
+import { test } from "node:test"
+
+import { canApplyPendingProductOrder } from "@/lib/menu/canApplyPendingProductOrder"
+import { createTestModifierProduct } from "@/tests/fixtures/createTestModifierProduct"
+import { createTestProduct } from "@/tests/fixtures/createTestProduct"
+
+test("an early order click applies at the displayed quantity and price once details confirm a plain item", () => {
+  const requested = { product: createTestProduct(), quantity: 3, modifierOptionIds: [] }
+
+  assert.equal(canApplyPendingProductOrder(requested, structuredClone(requested)), true)
+  assert.equal(canApplyPendingProductOrder(requested, { ...requested, quantity: 2 }), false)
+  assert.equal(
+    canApplyPendingProductOrder(requested, {
+      ...requested,
+      product: createTestProduct({ priceTetri: 1300 }),
+    }),
+    false
+  )
+})
+
+test("an early order click waits for review when the item has modifier choices", () => {
+  const requested = { product: createTestProduct(), quantity: 3, modifierOptionIds: [] }
+
+  assert.equal(
+    canApplyPendingProductOrder(requested, { ...requested, product: createTestModifierProduct() }),
+    false
+  )
+})

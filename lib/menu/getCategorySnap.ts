@@ -4,3 +4,11 @@ export const getCategorySnap = (registry: number[][], slideIndex: number): numbe
 
   return Math.max(0, snapIndex)
 }
+
+export const getCategoryAnchor = (slides: number[] | undefined, selected: number): number => {
+  if (!slides?.length || slides.includes(selected)) {
+    return selected
+  }
+
+  return slides[Math.floor(slides.length / 2)]
+}

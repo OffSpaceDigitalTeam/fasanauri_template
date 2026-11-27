@@ -1,0 +1,9 @@
+{
+  "phones": ["+995 XXX XX XX XX", "XXX XXX XX XX"],
+  "email": "placeholder@example.invalid",
+  "socials": [
+    { "network": "facebook", "url": "https://www.facebook.com/" },
+    { "network": "instagram", "url": "https://www.instagram.com/" }
+  ],
+  "facilities": ["wifi", "parking", "outdoorSeating", "accessible"]
+}

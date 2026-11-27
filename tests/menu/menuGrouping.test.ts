@@ -1,37 +1,23 @@
-import { ECategory } from "@/constants"
 import assert from "node:assert/strict"
 import { test } from "node:test"
-
 import { groupMenuProducts } from "@/lib/menu/groupMenuProducts"
-import seeds from "@/lib/menu/placeholderProductSeeds.json"
-import { productSchema } from "@/schemas/productSchema"
-import type { ICategory } from "@/types/menu"
-
-const products = productSchema.array().parse(
-  seeds.map((seed) => ({
-    ...seed,
-    imageURL: "/_next/static/media/placeholder.webp",
-    isPlaceholder: true,
-    priceMinor: 2499,
+import { createTestProduct } from "@/tests/fixtures/createTestProduct"
+test("grouping preserves published category order and omits empty groups", () => {
+  const first = createTestProduct({ categoryId: "first" })
+  const second = createTestProduct({ id: "second", categoryId: "second" })
+  const categories = ["second", "empty", "first"].map((id) => ({
+    id,
+    name: id,
+    imageURL: "/images/sample.webp",
   }))
-)
 
-test("all-dishes groups follow category order and omit empty categories", () => {
-  const categories: ICategory[] = [ECategory.Salads, ECategory.Khinkali, ECategory.Popular].map(
-    (id) => ({
-      id,
-      title: { ka: id, en: id, ru: id },
-      imageURL: "/placeholder.webp",
-    })
-  )
-  const groups = groupMenuProducts(products, categories)
+  const groups = groupMenuProducts([first, second], categories)
   assert.deepEqual(
     groups.map((group) => group.category.id),
-    [ECategory.Salads, ECategory.Khinkali]
+    ["second", "first"]
   )
-  assert.ok(
-    groups.every((group) =>
-      group.products.every((product) => product.categoryId === group.category.id)
-    )
+  assert.deepEqual(
+    groups.flatMap((group) => group.products),
+    [second, first]
   )
 })

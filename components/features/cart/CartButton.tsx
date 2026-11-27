@@ -15,7 +15,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { useCart } from "@/hooks/useCart"
+import { useCart } from "@/hooks/cart/useCart"
 
 const CartButton = (): ReactElement => {
   const t = useTranslations("Cart")

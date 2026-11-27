@@ -1,17 +1,33 @@
-import type { ReactElement } from "react"
-import { connection } from "next/server"
-
+import { getLocale } from "next-intl/server"
+import { getLocations } from "@/api/server/getLocations"
+import { getLocationMenu } from "@/api/server/getLocationMenu"
+import { getLocationMenuItems } from "@/api/server/getLocationMenuItems"
+import { getMenuData } from "@/api/adapters/getMenuData"
 import MenuBrowser from "@/components/features/menu/MenuBrowser"
-import { getCategories } from "@/lib/menu/getCategories"
-import { getMenuCatalog } from "@/lib/menu/getMenuCatalog"
+import type { ReactElement } from "react"
+interface IProps {
+  searchParams: PageProps<"/[locale]">["searchParams"]
+}
+const InitialMenu = async ({ searchParams }: IProps): Promise<ReactElement> => {
+  const [params, locations, locale] = await Promise.all([searchParams, getLocations(), getLocale()])
+  const location = locations.find((item) => item.id === params.place) ?? locations[0]
 
-const InitialMenu = async (): Promise<ReactElement> => {
-  // fixture latency uses randomness, so it must run only after a real request arrives.
-  await connection()
-  // resolves request specific filters below Suspense so the shared app shell stays prefetchable.
-  const [categories, products] = await Promise.all([getCategories(), getMenuCatalog()])
+  if (!location) {
+    throw new Error("No active locations")
+  }
 
-  return <MenuBrowser initialData={{ categories, products }} />
+  const [menu, items] = await Promise.all([
+    getLocationMenu(location.id, locale),
+    getLocationMenuItems(location.id, locale),
+  ])
+
+  return (
+    <MenuBrowser
+      key={`${location.id}:${locale}`}
+      initialData={getMenuData(menu, items)}
+      locationId={location.id}
+    />
+  )
 }
 
 export default InitialMenu

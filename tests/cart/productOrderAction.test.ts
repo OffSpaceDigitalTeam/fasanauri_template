@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import { createCartStore } from "@/lib/cart/createCartStore"
-import { createDemoOrders } from "@/lib/cart/createDemoOrders"
+import { createDemoOrders } from "@/api/mock/orders/createDemoOrders"
 import { getProductOrderAction } from "@/lib/cart/getProductOrderAction"
 import { saveProductOrder } from "@/lib/cart/saveProductOrder"
 
@@ -19,12 +19,13 @@ test("saved quantities use the update action even when unchanged or restored", (
   assert.equal(getProductOrderAction(4, savedQuantity), "updateOrder")
   assert.equal(getProductOrderAction(0, savedQuantity), "removeFromOrder")
   assert.equal(store.getState().count, 4)
-  saveProductOrder(store.getState(), { ...line, quantity: 5 })
+  saveProductOrder(store.getState(), { ...line, quantity: 5 }, line.modifierOptionIds)
   assert.equal(getProductOrderAction(5, store.getState().lines[0].quantity), "updateOrder")
 })
 
-test("an unsaved selection stays an add action and zero always means remove", () => {
+test("an unsaved selection never shows a removal action", () => {
   assert.equal(getProductOrderAction(1), "addToCart")
   assert.equal(getProductOrderAction(3), "addToCart")
-  assert.equal(getProductOrderAction(0), "removeFromOrder")
+  assert.equal(getProductOrderAction(0), "addToCart")
+  assert.equal(getProductOrderAction(0, 0), "addToCart")
 })

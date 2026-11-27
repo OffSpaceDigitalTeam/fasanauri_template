@@ -5,8 +5,6 @@ export const SITE_LINKS = [
   { href: "/privacy", key: "privacy" },
 ] as const
 
-export const LEGAL_SECTIONS = ["overview", "use", "information", "contact"] as const
-
 export const WEEK_DAYS = [
   "monday",
   "tuesday",
@@ -16,7 +14,5 @@ export const WEEK_DAYS = [
   "saturday",
   "sunday",
 ] as const
-
-export const DEMO_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=41.7439%2C44.7346"
 
 export const FACEBOOK_URL = "https://www.facebook.com/"

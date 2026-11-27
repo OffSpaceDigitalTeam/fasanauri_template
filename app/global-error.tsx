@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react"
 
-import StandaloneErrorDocument from "@/components/shared/StandaloneErrorDocument"
+import StandaloneErrorDocument from "@/components/shared/errors/StandaloneErrorDocument"
 
 interface IProps {
   error: unknown

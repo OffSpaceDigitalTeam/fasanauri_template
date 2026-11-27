@@ -1,19 +1,63 @@
-import type { ICartLine, ICartStore } from "@/types/cart"
+import { MAX_CART_LINES, MAX_CART_QUANTITY } from "@/constants"
+import { addCartLine } from "@/lib/cart/addCartLine"
+import { getCartLineKey } from "@/lib/cart/getCartLineKey"
+import { validateModifierSelection } from "@/lib/cart/validateModifierSelection"
+import type { ICartLine, ICartStore, TProductOrderChange } from "@/types/cart"
 
-// product details commit an absolute quantity so editing never adds duplicate quantities.
-export const saveProductOrder = (store: ICartStore, selection: ICartLine): void => {
-  if (!store.ready) {
-    return
+export const saveProductOrder = (
+  store: ICartStore,
+  selection: ICartLine,
+  originalOptionIds?: string[]
+): TProductOrderChange | null => {
+  const { lines, ready } = store
+  const { product, quantity, modifierOptionIds } = selection
+  const targetKey = getCartLineKey(selection)
+  const originalKey =
+    originalOptionIds && getCartLineKey({ product, modifierOptionIds: originalOptionIds })
+
+  const original = originalKey
+    ? lines.find((line) => getCartLineKey(line) === originalKey)
+    : undefined
+
+  const sameSelection = originalKey === targetKey
+  const target = sameSelection
+    ? undefined
+    : lines.find((line) => getCartLineKey(line) === targetKey)
+
+  if (
+    !ready ||
+    (originalOptionIds && !original) ||
+    !Number.isInteger(quantity) ||
+    quantity < (original ? 0 : 1) ||
+    (target?.quantity ?? 0) + quantity > MAX_CART_QUANTITY ||
+    (lines.length > 0 && lines[0].product.locationId !== product.locationId) ||
+    (!original && !target && lines.length >= MAX_CART_LINES) ||
+    (quantity > 0 && !validateModifierSelection(product.modifierGroups, modifierOptionIds))
+  ) {
+    return null
   }
-  // product detail edits target the draft even when order history was selected.
-  store.setCartTab("order")
-  const existing = store.lines.some(
-    (line) => line.product.id === selection.product.id && line.serving === selection.serving
+
+  const otherLines = original ? lines.filter((line) => getCartLineKey(line) !== originalKey) : lines
+  store.replaceLines(
+    quantity === 0
+      ? otherLines
+      : sameSelection
+        ? lines.map((line) => (getCartLineKey(line) === targetKey ? selection : line))
+        : addCartLine(otherLines, selection)
   )
-  if (existing) {
-    store.setQuantity(selection.product.id, selection.serving, selection.quantity)
+  store.setCartTab("order")
 
-    return
+  if (quantity === 0) {
+    return { action: "removeFromOrder" }
   }
-  store.addItem(selection)
+
+  if (!original) {
+    return { action: "addToCart", quantity }
+  }
+
+  return {
+    action: "updateOrder",
+    quantityDelta: quantity - original.quantity,
+    optionsChanged: !sameSelection,
+  }
 }

@@ -5,7 +5,7 @@ import type { ReactElement } from "react"
 
 import CartSummary from "@/components/features/cart/CartSummary"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useCart } from "@/hooks/useCart"
+import { useCart } from "@/hooks/cart/useCart"
 
 const CheckoutTotal = (): ReactElement => {
   const t = useTranslations("Cart")

@@ -5,12 +5,13 @@ import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
+import PageOverlayRoot from "@/components/shared/PageOverlayRoot"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
   return (
-    <SheetPrimitive.Root
-      data-slot="sheet"
+    <PageOverlayRoot
+      kind="sheet"
       {...props}
     />
   )
@@ -43,19 +44,6 @@ function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
   )
 }
 
-function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
-  return (
-    <SheetPrimitive.Backdrop
-      data-slot="sheet-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
 function SheetContent({
   className,
   children,
@@ -68,7 +56,6 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
-      <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         data-side={side}

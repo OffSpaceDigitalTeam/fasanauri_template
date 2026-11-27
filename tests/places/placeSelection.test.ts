@@ -1,11 +1,11 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { EPlace, LOCALES } from "@/constants"
+import { LOCALES } from "@/constants"
 import { getMenuFilters } from "@/lib/menu/getMenuFilters"
 import { updateMenuFilters } from "@/lib/menu/updateMenuFilters"
 
-test("menu branch changes update URL filters synchronously and retain language and active filters", (context) => {
+test("changing categories removes the legacy page parameter and preserves other menu filters", (context) => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window")
   context.after(() => {
     if (originalWindow) {
@@ -17,8 +17,9 @@ test("menu branch changes update URL filters synchronously and retain language a
 
   for (const locale of LOCALES) {
     const initial = new URL(
-      `https://menu.example/${locale}?place=dolidze&category=salads&search=salad&cursor=12`
+      `https://menu.example/${locale}?place=dolidze&category=salads&search=salad&page=3`
     )
+
     const location = { pathname: initial.pathname, search: initial.search }
     const entries: string[] = []
     const scrolls: ScrollToOptions[] = []
@@ -39,19 +40,20 @@ test("menu branch changes update URL filters synchronously and retain language a
       },
     })
 
-    for (const place of [EPlace.Leonidze, EPlace.Kazbegi, EPlace.Dolidze]) {
-      updateMenuFilters({ place }, "push")
-      const filters = getMenuFilters(new URLSearchParams(location.search))
-      assert.equal(filters.place, place)
-      assert.equal(filters.category, "salads")
+    for (const category of ["second-category", "third-category", "first-category"]) {
+      updateMenuFilters({ category }, "push")
+      const params = new URLSearchParams(location.search)
+      const filters = getMenuFilters(params)
+      assert.equal(params.has("page"), false)
+      assert.equal(filters.place, "dolidze")
+      assert.equal(filters.category, category)
       assert.equal(filters.search, "salad")
-      assert.equal(filters.cursor, 0)
       assert.equal(new URL(entries.at(-1) ?? "").pathname, `/${locale}`)
     }
 
     assert.equal(entries.length, 3)
     assert.equal(scrolls.length, 3)
-    updateMenuFilters({ place: EPlace.Dolidze }, "push")
+    updateMenuFilters({ category: "first-category" }, "push")
     assert.equal(entries.length, 3)
   }
 })

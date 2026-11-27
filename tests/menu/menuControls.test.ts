@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { createSearchDebouncer } from "@/lib/menu/createSearchDebouncer"
 import { getHiddenCategoryCounts } from "@/lib/menu/getHiddenCategoryCounts"
-import { getCategorySnap } from "@/lib/menu/getCategorySnap"
+import { getCategoryAnchor, getCategorySnap } from "@/lib/menu/getCategorySnap"
 
 test("search commits only after 500ms without more input", (context) => {
   context.mock.timers.enable({ apis: ["setTimeout"] })
@@ -45,4 +45,11 @@ test("category selection maps contained edge slides to the correct centered snap
   assert.equal(getCategorySnap(registry, 3), 1)
   assert.equal(getCategorySnap(registry, 4), 2)
   assert.equal(getCategorySnap(registry, 7), 3)
+})
+
+test("switching category layouts keeps the selected slide or the current visible group", () => {
+  const compactRegistry = [[0], [1], [2], [3, 4, 5]]
+  assert.equal(getCategorySnap(compactRegistry, getCategoryAnchor([2, 3, 4], 2)), 2)
+  assert.equal(getCategorySnap(compactRegistry, getCategoryAnchor([2, 3, 4], 0)), 3)
+  assert.equal(getCategoryAnchor(undefined, 4), 4)
 })

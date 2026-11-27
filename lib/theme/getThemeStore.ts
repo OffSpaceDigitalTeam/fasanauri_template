@@ -1,4 +1,5 @@
 "use client"
+
 import type { StoreApi } from "zustand/vanilla"
 import { createThemeStore } from "@/lib/theme/createThemeStore"
 import type { IThemeStore } from "@/types/theme"
@@ -10,6 +11,7 @@ export const getThemeStore = (): StoreApi<IThemeStore> => {
   if (typeof window === "undefined") {
     return createThemeStore()
   }
+
   browserThemeStore ??= createThemeStore()
 
   return browserThemeStore

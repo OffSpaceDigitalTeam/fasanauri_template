@@ -2,7 +2,7 @@
 
 import { getCategoryScrollDistance } from "@/lib/menu/getCategoryScrollDistance"
 import type { CarouselApi as TCarouselApi } from "@/components/ui/carousel"
-import type { TCategoryScrollDirection } from "@/types/categoryCarousel"
+import type { TCategoryScrollDirection } from "@/types/menu/categoryCarousel"
 
 export const scrollCategoryCarousel = (
   api: TCarouselApi,
@@ -12,11 +12,14 @@ export const scrollCategoryCarousel = (
   if (!api) {
     return null
   }
+
   const engine = api.internalEngine()
   const viewport = api.rootNode().getBoundingClientRect()
+
   if (!engine.options.active || !viewport.width) {
     return null
   }
+
   const distance = getCategoryScrollDistance(
     {
       viewport,
@@ -32,9 +35,11 @@ export const scrollCategoryCarousel = (
     },
     direction
   )
+
   if (!distance) {
     return null
   }
+
   const reducedMotion = engine.ownerWindow.matchMedia("(prefers-reduced-motion: reduce)").matches
   engine.scrollBody.useBaseFriction().useDuration(reducedMotion ? 0 : engine.options.duration)
   // centered public snaps cannot align a partly clipped edge card, isolate the distance API here.

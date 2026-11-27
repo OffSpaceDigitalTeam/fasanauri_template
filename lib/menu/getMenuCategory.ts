@@ -1,5 +1,5 @@
-import { ECategory } from "@/constants"
+import { ECategory } from "@/constants/menu/categories"
 
-export const getMenuCategory = (value: string | null): ECategory => {
-  return Object.values(ECategory).find((category) => category === value) ?? ECategory.All
+export const getMenuCategory = (value: string | null): string => {
+  return value ?? ECategory.All
 }

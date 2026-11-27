@@ -1,92 +1,86 @@
 "use client"
 
 import { SearchX } from "lucide-react"
-import { useLocale, useTranslations } from "next-intl"
+import { useTranslations } from "next-intl"
 import MenuHeading from "@/components/features/menu/MenuHeading"
-import ProductCard from "@/components/features/menu/ProductCard"
-import ProductCategorySection from "@/components/features/menu/ProductCategorySection"
-import { ECategory, PRODUCT_GRID_CLASS_NAME } from "@/constants"
-import { queryPlaceholderProducts } from "@/lib/menu/queryPlaceholderProducts"
+import MenuLoadMore from "@/components/features/menu/MenuLoadMore"
+import { useMenuFeed } from "@/hooks/menu/useMenuFeed"
+import VirtualProductGrid from "@/components/features/menu/products/VirtualProductGrid"
+import ProductCategorySection from "@/components/features/menu/products/ProductCategorySection"
+import ProductGridSkeleton from "@/components/features/menu/products/ProductGridSkeleton"
+import ProductModal from "@/components/features/menu/details/ProductModal"
+import { ECategory } from "@/constants"
+import { filterProducts } from "@/lib/menu/filterProducts"
 import { groupMenuProducts } from "@/lib/menu/groupMenuProducts"
 import { cn } from "@/lib/utils"
-import type { EPlace } from "@/constants"
-import type { ICategory, IProduct } from "@/types/menu"
+import type { IInitialMenuData } from "@/types/menu/menu"
 import type { ReactElement } from "react"
 
 interface IProps {
   title: string
-  category: ECategory
+  category: string
   search: string
-  place: EPlace
-  categories: ICategory[]
-  products: IProduct[]
+  place: string
+  initialData: IInitialMenuData
 }
 
-const MenuResults = ({
-  title,
-  category,
-  search,
-  place,
-  categories,
-  products: catalog,
-}: IProps): ReactElement => {
+const MenuResults = ({ title, category, search, place, initialData }: IProps): ReactElement => {
   const t = useTranslations("Menu")
-  const locale = useLocale()
-  const { products, popularProducts, categoryCounts, total } = queryPlaceholderProducts(catalog, {
-    category,
-    search,
-    place,
-    cursor: 0,
-  })
-  const empty = products.length === 0
+  const { categories } = initialData
+  const searching = Boolean(search)
+  const browse = useMenuFeed(initialData, place, category, !searching)
+  const searchResult = useMenuFeed(initialData, place, category, searching, search)
+  const {
+    products: catalog,
+    loading,
+    failed,
+    hasMore,
+    offset,
+    loadMore,
+  } = searching ? searchResult : browse
 
+  const { products, categoryCounts, total } = filterProducts(catalog, {
+    category,
+    place,
+  })
+
+  const empty = !hasMore && !loading && !failed && products.length === 0
   const groups = groupMenuProducts(products, categories)
   const grouped = category === ECategory.All && categories.length > 0
 
   return (
     <section
       aria-label={t("products")}
-      aria-busy={false}
+      aria-busy={loading}
       className={cn("w-full min-w-0", empty && "flex min-h-0 flex-1 flex-col")}
     >
+      <ProductModal products={searching ? [...catalog, ...browse.products] : catalog} />
       <MenuHeading
         title={title}
-        count={total}
-        loading={false}
-        error={false}
+        count={hasMore ? undefined : total}
+        loading={loading && products.length === 0}
+        error={failed}
       />
       {grouped ? (
         <>
-          {popularProducts.length > 0 && (
-            <ProductCategorySection
-              id={ECategory.Popular}
-              title={t("popular")}
-              products={popularProducts}
-              count={popularProducts.length}
-              first
-            />
-          )}
           {groups.map((group, index) => (
             <ProductCategorySection
               key={group.category.id}
               id={group.category.id}
-              title={group.category.title[locale]}
+              title={group.category.name}
               products={group.products}
-              count={categoryCounts[group.category.id] ?? group.products.length}
-              first={index === 0 && popularProducts.length === 0}
+              count={hasMore ? undefined : categoryCounts[group.category.id]}
+              first={index === 0}
             />
           ))}
         </>
       ) : (
-        <div className={PRODUCT_GRID_CLASS_NAME}>
-          {products.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              eager={index < 4}
-            />
-          ))}
-        </div>
+        products.length > 0 && (
+          <VirtualProductGrid
+            products={products}
+            eager
+          />
+        )
       )}
       {empty && (
         <div className="flex min-h-48 w-full flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-6 text-center">
@@ -97,6 +91,21 @@ const MenuResults = ({
           <h2 className="font-medium">{t("emptyTitle")}</h2>
           <p className="max-w-md text-sm text-muted-foreground">{t("emptyDescription")}</p>
         </div>
+      )}
+      {loading && offset === 0 && (
+        <div
+          role="status"
+          aria-label={t("loading")}
+        >
+          <ProductGridSkeleton />
+        </div>
+      )}
+      {((hasMore && offset > 0) || failed) && (
+        <MenuLoadMore
+          loading={loading}
+          failed={failed}
+          loadMore={loadMore}
+        />
       )}
     </section>
   )

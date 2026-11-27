@@ -16,6 +16,7 @@ test("theme actions update appearance and retain in memory behavior when storage
     },
     style: { colorScheme: "light" },
   }
+
   Object.defineProperty(globalThis, "document", {
     configurable: true,
     value: { documentElement: root },

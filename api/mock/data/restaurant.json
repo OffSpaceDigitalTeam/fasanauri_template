@@ -1,0 +1,1511 @@
+{
+  "slug": "pasanauri-demo",
+  "legalName": "Pasanauri development fixture",
+  "displayName": "Pasanauri",
+  "active": true,
+  "menus": [
+    {
+      "key": "main-menu",
+      "internalName": "Development menu",
+      "active": true,
+      "modifierGroups": [
+        {
+          "key": "size",
+          "minSelections": 1,
+          "maxSelections": 1,
+          "translations": {
+            "ka": "ზომა",
+            "en": "Size",
+            "ru": "Размер"
+          },
+          "options": [
+            {
+              "key": "regular",
+              "priceDeltaTetri": 0,
+              "available": true,
+              "translations": {
+                "ka": "სტანდარტული",
+                "en": "Regular",
+                "ru": "Обычный"
+              }
+            },
+            {
+              "key": "large",
+              "priceDeltaTetri": 300,
+              "available": true,
+              "translations": {
+                "ka": "დიდი",
+                "en": "Large",
+                "ru": "Большой"
+              }
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "key": "cold-dishes",
+          "visible": true,
+          "translations": {
+            "ka": "ცივი კერძები",
+            "en": "Cold dishes",
+            "ru": "Холодные блюда"
+          },
+          "items": [
+            {
+              "key": "eggplant",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ბადრიჯანი ნიგვზით",
+                  "description": "ბადრიჯანი ნიგვზით. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Eggplant with walnuts",
+                  "description": "Eggplant with walnuts. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Баклажаны с орехами",
+                  "description": "Баклажаны с орехами. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "pkhali",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ფხალის ასორტი",
+                  "description": "ფხალის ასორტი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Pkhali assortment",
+                  "description": "Pkhali assortment. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Ассорти пхали",
+                  "description": "Ассорти пхали. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "cheese",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ქართული ყველის ასორტი",
+                  "description": "ქართული ყველის ასორტი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Georgian cheese assortment",
+                  "description": "Georgian cheese assortment. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Ассорти грузинских сыров",
+                  "description": "Ассорти грузинских сыров. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "salads",
+          "visible": true,
+          "translations": {
+            "ka": "სალათები",
+            "en": "Salads",
+            "ru": "Салаты"
+          },
+          "items": [
+            {
+              "key": "salad",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "კიტრი-პომიდვრის სალათი ნიგვზით",
+                  "description": "კიტრი-პომიდვრის სალათი ნიგვზით. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Cucumber & tomato salad with walnuts",
+                  "description": "Cucumber & tomato salad with walnuts. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Салат из огурцов и помидоров с орехами",
+                  "description": "Салат из огурцов и помидоров с орехами. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "chicken-salad",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ქათმის სალათი",
+                  "description": "ქათმის სალათი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Chicken salad",
+                  "description": "Chicken salad. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Куриный салат",
+                  "description": "Куриный салат. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "greek-salad",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ბერძნული სალათი",
+                  "description": "ბერძნული სალათი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Greek salad",
+                  "description": "Greek salad. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Греческий салат",
+                  "description": "Греческий салат. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "green-salad",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "მწვანე სალათი",
+                  "description": "მწვანე სალათი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Green salad",
+                  "description": "Green salad. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Зелёный салат",
+                  "description": "Зелёный салат. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "soups",
+          "visible": true,
+          "translations": {
+            "ka": "წვნიანი კერძები",
+            "en": "Soups",
+            "ru": "Супы"
+          },
+          "items": [
+            {
+              "key": "kharcho",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხარჩო",
+                  "description": "ხარჩო. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Kharcho",
+                  "description": "Kharcho. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Харчо",
+                  "description": "Харчо. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "chikhirtma",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ჩიხირთმა",
+                  "description": "ჩიხირთმა. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Chikhirtma",
+                  "description": "Chikhirtma. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Чихиртма",
+                  "description": "Чихиртма. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mushroom-soup",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "სოკოს სუპი",
+                  "description": "სოკოს სუპი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mushroom soup",
+                  "description": "Mushroom soup. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Грибной суп",
+                  "description": "Грибной суп. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "grill",
+          "visible": true,
+          "translations": {
+            "ka": "მწვადი/ქაბაბი",
+            "en": "Mtsvadi / kebab",
+            "ru": "Шашлык / кебаб"
+          },
+          "items": [
+            {
+              "key": "mtsvadi",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ღორის მწვადი",
+                  "description": "ღორის მწვადი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Pork mtsvadi",
+                  "description": "Pork mtsvadi. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Шашлык из свинины",
+                  "description": "Шашлык из свинины. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "chicken-mtsvadi",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ქათმის მწვადი",
+                  "description": "ქათმის მწვადი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Chicken mtsvadi",
+                  "description": "Chicken mtsvadi. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Куриный шашлык",
+                  "description": "Куриный шашлык. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "veal-mtsvadi",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხბოს მწვადი",
+                  "description": "ხბოს მწვადი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Veal mtsvadi",
+                  "description": "Veal mtsvadi. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Шашлык из телятины",
+                  "description": "Шашлык из телятины. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "kebab",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ქაბაბი",
+                  "description": "ქაბაბი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Kebab",
+                  "description": "Kebab. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Кебаб",
+                  "description": "Кебаб. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "hot-dishes",
+          "visible": true,
+          "translations": {
+            "ka": "ცხელი კერძები",
+            "en": "Hot dishes",
+            "ru": "Горячие блюда"
+          },
+          "items": [
+            {
+              "key": "lobio",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ლობიო ქოთანში",
+                  "description": "ლობიო ქოთანში. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Lobio in a clay pot",
+                  "description": "Lobio in a clay pot. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Лобио в горшочке",
+                  "description": "Лобио в горшочке. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "ojakhuri",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ოჯახური",
+                  "description": "ოჯახური. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Ojakhuri",
+                  "description": "Ojakhuri. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Оджахури",
+                  "description": "Оджахури. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "shkmeruli",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "შქმერული",
+                  "description": "შქმერული. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Shkmeruli",
+                  "description": "Shkmeruli. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Шкмерули",
+                  "description": "Шкмерули. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mushroom-cheese",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "სოკო სულგუნით",
+                  "description": "სოკო სულგუნით. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mushrooms with sulguni",
+                  "description": "Mushrooms with sulguni. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Грибы с сулугуни",
+                  "description": "Грибы с сулугуни. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "khinkali",
+          "visible": true,
+          "translations": {
+            "ka": "ხინკალი",
+            "en": "Khinkali",
+            "ru": "Хинкали"
+          },
+          "items": [
+            {
+              "key": "khinkali",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხინკალი ქალაქური",
+                  "description": "ხინკალი ქალაქური. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "City-style khinkali",
+                  "description": "City-style khinkali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хинкали городские",
+                  "description": "Хинкали городские. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mountain-khinkali",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხინკალი მთიულური",
+                  "description": "ხინკალი მთიულური. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mountain-style khinkali",
+                  "description": "Mountain-style khinkali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хинкали по-горски",
+                  "description": "Хинкали по-горски. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mushroom-khinkali",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხინკალი სოკოთი",
+                  "description": "ხინკალი სოკოთი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mushroom khinkali",
+                  "description": "Mushroom khinkali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хинкали с грибами",
+                  "description": "Хинкали с грибами. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "cheese-khinkali",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხინკალი ყველით",
+                  "description": "ხინკალი ყველით. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Cheese khinkali",
+                  "description": "Cheese khinkali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хинкали с сыром",
+                  "description": "Хинкали с сыром. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "bakery",
+          "visible": true,
+          "translations": {
+            "ka": "ცომეული",
+            "en": "Bakery",
+            "ru": "Выпечка"
+          },
+          "items": [
+            {
+              "key": "khachapuri",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხაჭაპური იმერული",
+                  "description": "ხაჭაპური იმერული. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Imeretian khachapuri",
+                  "description": "Imeretian khachapuri. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хачапури по-имеретински",
+                  "description": "Хачапури по-имеретински. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "adjarian-khachapuri",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხაჭაპური აჭარული",
+                  "description": "ხაჭაპური აჭარული. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Adjarian khachapuri",
+                  "description": "Adjarian khachapuri. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хачапури по-аджарски",
+                  "description": "Хачапури по-аджарски. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "megruli-khachapuri",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ხაჭაპური მეგრული",
+                  "description": "ხაჭაპური მეგრული. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Megrelian khachapuri",
+                  "description": "Megrelian khachapuri. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Хачапури по-мегрельски",
+                  "description": "Хачапури по-мегрельски. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "lobiani",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ლობიანი",
+                  "description": "ლობიანი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Lobiani",
+                  "description": "Lobiani. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Лобиани",
+                  "description": "Лобиани. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mchadi",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "მჭადი",
+                  "description": "მჭადი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mchadi",
+                  "description": "Mchadi. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Мчади",
+                  "description": "Мчади. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "beer-snacks",
+          "visible": true,
+          "translations": {
+            "ka": "ლუდზე მისაყოლებელი",
+            "en": "Beer snacks",
+            "ru": "Закуски к пиву"
+          },
+          "items": [
+            {
+              "key": "fries",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "კარტოფილი ფრი",
+                  "description": "კარტოფილი ფრი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "French fries",
+                  "description": "French fries. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Картофель фри",
+                  "description": "Картофель фри. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "croutons",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ნიორიანი პურის ჩხირები",
+                  "description": "ნიორიანი პურის ჩხირები. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Garlic bread sticks",
+                  "description": "Garlic bread sticks. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Чесночные гренки",
+                  "description": "Чесночные гренки. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "sauces",
+          "visible": true,
+          "translations": {
+            "ka": "სოუსები",
+            "en": "Sauces",
+            "ru": "Соусы"
+          },
+          "items": [
+            {
+              "key": "tkemali",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ტყემალი",
+                  "description": "ტყემალი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Tkemali",
+                  "description": "Tkemali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Ткемали",
+                  "description": "Ткемали. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "satsebeli",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "საწებელი",
+                  "description": "საწებელი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Satsebeli",
+                  "description": "Satsebeli. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Сацебели",
+                  "description": "Сацебели. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "desserts",
+          "visible": true,
+          "translations": {
+            "ka": "დესერტი",
+            "en": "Dessert",
+            "ru": "Десерт"
+          },
+          "items": [
+            {
+              "key": "churchkhela",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ჩურჩხელა",
+                  "description": "ჩურჩხელა. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Churchkhela",
+                  "description": "Churchkhela. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Чурчхела",
+                  "description": "Чурчхела. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "cake",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "შოკოლადის ტორტი",
+                  "description": "შოკოლადის ტორტი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Chocolate cake",
+                  "description": "Chocolate cake. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Шоколадный торт",
+                  "description": "Шоколадный торт. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "ice-cream",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": [],
+              "translations": {
+                "ka": {
+                  "name": "ნაყინი",
+                  "description": "ნაყინი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Ice cream",
+                  "description": "Ice cream. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Мороженое",
+                  "description": "Мороженое. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "soft-drinks",
+          "visible": true,
+          "translations": {
+            "ka": "ცივი სასმელები",
+            "en": "Cold drinks",
+            "ru": "Холодные напитки"
+          },
+          "items": [
+            {
+              "key": "lemonade",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ლიმონათი",
+                  "description": "ლიმონათი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Georgian lemonade",
+                  "description": "Georgian lemonade. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Грузинский лимонад",
+                  "description": "Грузинский лимонад. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "mineral-water",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "მინერალური წყალი",
+                  "description": "მინერალური წყალი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Mineral water",
+                  "description": "Mineral water. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Минеральная вода",
+                  "description": "Минеральная вода. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "juice",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ვაშლის წვენი",
+                  "description": "ვაშლის წვენი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Apple juice",
+                  "description": "Apple juice. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Яблочный сок",
+                  "description": "Яблочный сок. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "hot-drinks",
+          "visible": true,
+          "translations": {
+            "ka": "ცხელი სასმელები",
+            "en": "Hot drinks",
+            "ru": "Горячие напитки"
+          },
+          "items": [
+            {
+              "key": "coffee",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ყავა",
+                  "description": "ყავა. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Coffee",
+                  "description": "Coffee. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Кофе",
+                  "description": "Кофе. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "tea",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ჩაი",
+                  "description": "ჩაი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Tea",
+                  "description": "Tea. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Чай",
+                  "description": "Чай. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "beer",
+          "visible": true,
+          "translations": {
+            "ka": "ლუდი",
+            "en": "Beer",
+            "ru": "Пиво"
+          },
+          "items": [
+            {
+              "key": "beer",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ქართული ლუდი",
+                  "description": "ქართული ლუდი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Georgian beer",
+                  "description": "Georgian beer. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Грузинское пиво",
+                  "description": "Грузинское пиво. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "shumi-wine",
+          "visible": true,
+          "translations": {
+            "ka": "შუმი - ქართული ღვინო",
+            "en": "Shumi  Georgian wine",
+            "ru": "Шуми  грузинское вино"
+          },
+          "items": [
+            {
+              "key": "shumi",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "შუმი საფერავი",
+                  "description": "შუმი საფერავი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Shumi Saperavi",
+                  "description": "Shumi Saperavi. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Шуми Саперави",
+                  "description": "Шуми Саперави. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "matrobela-wine",
+          "visible": true,
+          "translations": {
+            "ka": "მათრობელა ღვინო",
+            "en": "Matrobela wine",
+            "ru": "Вино Матробела"
+          },
+          "items": [
+            {
+              "key": "matrobela",
+              "priceTetri": 1800,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "მათრობელა წინანდალი",
+                  "description": "მათრობელა წინანდალი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Matrobela Tsinandali",
+                  "description": "Matrobela Tsinandali. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Матробела Цинандали",
+                  "description": "Матробела Цинандали. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "vodka-chacha",
+          "visible": true,
+          "translations": {
+            "ka": "არაყი | ჭაჭა",
+            "en": "Vodka | Chacha",
+            "ru": "Водка | Чача"
+          },
+          "items": [
+            {
+              "key": "chacha",
+              "priceTetri": 2200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ჭაჭა",
+                  "description": "ჭაჭა. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Chacha",
+                  "description": "Chacha. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Чача",
+                  "description": "Чача. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "spirits",
+          "visible": true,
+          "translations": {
+            "ka": "ალკოჰოლური სასმელები",
+            "en": "Alcoholic drinks",
+            "ru": "Алкогольные напитки"
+          },
+          "items": [
+            {
+              "key": "brandy",
+              "priceTetri": 950,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ქართული ბრენდი",
+                  "description": "ქართული ბრენდი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Georgian brandy",
+                  "description": "Georgian brandy. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Грузинский бренди",
+                  "description": "Грузинский бренди. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "villa-mosavali",
+          "visible": true,
+          "translations": {
+            "ka": "ვილა მოსავალი",
+            "en": "Villa Mosavali",
+            "ru": "Вилла Мосавали"
+          },
+          "items": [
+            {
+              "key": "villa-white",
+              "priceTetri": 650,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ვილა მოსავალი თეთრი",
+                  "description": "ვილა მოსავალი თეთრი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Villa Mosavali white",
+                  "description": "Villa Mosavali white. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Вилла Мосавали белое",
+                  "description": "Вилла Мосавали белое. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            },
+            {
+              "key": "villa-red",
+              "priceTetri": 1200,
+              "imageKey": null,
+              "available": true,
+              "visible": true,
+              "modifierGroupKeys": ["size"],
+              "translations": {
+                "ka": {
+                  "name": "ვილა მოსავალი წითელი",
+                  "description": "ვილა მოსავალი წითელი. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+                },
+                "en": {
+                  "name": "Villa Mosavali red",
+                  "description": "Villa Mosavali red. A sample menu description. Ingredients and portion details will be added with the final menu."
+                },
+                "ru": {
+                  "name": "Вилла Мосавали красное",
+                  "description": "Вилла Мосавали красное. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "key": "dolidze",
+      "name": "Dolidze",
+      "pickupAddress": "Dolidze St. XX, Tbilisi",
+      "latitude": 41.7151,
+      "longitude": 44.8271,
+      "deliveryRadiusMeters": 3000,
+      "timezone": "Asia/Tbilisi",
+      "woltVenueId": null,
+      "active": true,
+      "menuKey": "main-menu",
+      "defaultLocale": "ka",
+      "hours": [
+        {
+          "weekday": 1,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        }
+      ],
+      "availabilityOverrides": []
+    },
+    {
+      "key": "leonidze",
+      "name": "Leonidze",
+      "pickupAddress": "Leonidze St. XX, Tbilisi",
+      "latitude": 41.7161,
+      "longitude": 44.8281,
+      "deliveryRadiusMeters": 3000,
+      "timezone": "Asia/Tbilisi",
+      "woltVenueId": null,
+      "active": true,
+      "menuKey": "main-menu",
+      "defaultLocale": "ka",
+      "hours": [
+        {
+          "weekday": 1,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        }
+      ],
+      "availabilityOverrides": [
+        {
+          "itemKey": "salad",
+          "available": false
+        }
+      ]
+    },
+    {
+      "key": "kazbegi",
+      "name": "Kazbegi",
+      "pickupAddress": "Kazbegi St. XX, Tbilisi",
+      "latitude": 41.7171,
+      "longitude": 44.829100000000004,
+      "deliveryRadiusMeters": 3000,
+      "timezone": "Asia/Tbilisi",
+      "woltVenueId": null,
+      "active": true,
+      "menuKey": "main-menu",
+      "defaultLocale": "ka",
+      "hours": [
+        {
+          "weekday": 1,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        }
+      ],
+      "availabilityOverrides": [
+        {
+          "itemKey": "salad",
+          "available": false
+        }
+      ]
+    },
+    {
+      "key": "baratashvili",
+      "name": "Baratashvili",
+      "pickupAddress": "Baratashvili St. XX, Tbilisi",
+      "latitude": 41.7181,
+      "longitude": 44.8301,
+      "deliveryRadiusMeters": 3000,
+      "timezone": "Asia/Tbilisi",
+      "woltVenueId": null,
+      "active": true,
+      "menuKey": "main-menu",
+      "defaultLocale": "ka",
+      "hours": [
+        {
+          "weekday": 1,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        }
+      ],
+      "availabilityOverrides": [
+        {
+          "itemKey": "salad",
+          "available": false
+        }
+      ]
+    },
+    {
+      "key": "gorgasali",
+      "name": "Gorgasali",
+      "pickupAddress": "Gorgasali St. XX, Tbilisi",
+      "latitude": 41.7191,
+      "longitude": 44.8311,
+      "deliveryRadiusMeters": 3000,
+      "timezone": "Asia/Tbilisi",
+      "woltVenueId": null,
+      "active": true,
+      "menuKey": "main-menu",
+      "defaultLocale": "ka",
+      "hours": [
+        {
+          "weekday": 1,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 2,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 3,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 4,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 5,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        },
+        {
+          "weekday": 6,
+          "opensAt": "10:00",
+          "closesAt": "22:00"
+        }
+      ],
+      "availabilityOverrides": [
+        {
+          "itemKey": "salad",
+          "available": false
+        }
+      ]
+    }
+  ]
+}

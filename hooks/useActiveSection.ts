@@ -1,45 +1,45 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import type { MouseEvent } from "react"
 
-export const useActiveSection = (sectionIds: readonly string[]): string => {
+import { observeSections } from "@/lib/legal/observeSections"
+import type { ISectionObserver } from "@/types/legal"
+
+interface IReturn {
+  activeSection: string
+  navigateToSection: (event: MouseEvent<HTMLAnchorElement>) => void
+}
+
+export const useActiveSection = (sectionIds: readonly string[]): IReturn => {
   const [activeSection, setActiveSection] = useState(sectionIds[0] ?? "")
+  const observer = useRef<ISectionObserver | null>(null)
   useEffect(() => {
-    let frame: number | null = null
-    const update = (): void => {
-      frame = null
-      let current = sectionIds[0] ?? ""
-      for (const id of sectionIds) {
-        const section = document.getElementById(id)
-        // matches the section anchor offset beneath the sticky header, with a small reading margin.
-        if (section && section.getBoundingClientRect().top <= 128) {
-          current = id
-        }
-      }
-      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = sectionIds[sectionIds.length - 1] ?? current
-      }
-      setActiveSection(current)
-    }
-    const scheduleUpdate = (): void => {
-      if (frame === null) {
-        frame = requestAnimationFrame(update)
-      }
-    }
-    scheduleUpdate()
-    window.addEventListener("scroll", scheduleUpdate, { passive: true })
-    window.addEventListener("resize", scheduleUpdate)
-    window.addEventListener("hashchange", scheduleUpdate)
+    const subscription = observeSections(sectionIds, setActiveSection)
+    observer.current = subscription
 
     return () => {
-      if (frame !== null) {
-        cancelAnimationFrame(frame)
-      }
-      window.removeEventListener("scroll", scheduleUpdate)
-      window.removeEventListener("resize", scheduleUpdate)
-      window.removeEventListener("hashchange", scheduleUpdate)
+      subscription.dispose()
+      observer.current = null
     }
   }, [sectionIds])
 
-  return activeSection
+  const navigateToSection = (event: MouseEvent<HTMLAnchorElement>): void => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+
+    if (observer.current?.navigateToSection(event.currentTarget.hash.slice(1))) {
+      event.preventDefault()
+    }
+  }
+
+  return { activeSection, navigateToSection }
 }

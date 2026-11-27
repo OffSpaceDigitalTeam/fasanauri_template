@@ -1,5 +1,5 @@
 import type { ReactElement } from "react"
-import LegalContent from "@/components/shared/LegalContent"
+import LegalContent from "@/components/shared/legal/LegalContent"
 
 const TermsPage = (): ReactElement => {
   return <LegalContent kind="terms" />

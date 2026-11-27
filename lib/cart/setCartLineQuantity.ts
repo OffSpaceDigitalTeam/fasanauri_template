@@ -1,21 +1,21 @@
 import { MAX_CART_QUANTITY } from "@/constants"
 import type { ICartLine } from "@/types/cart"
-import type { TServing } from "@/types/menu"
 
-// updates only the selected serving and removes its line when quantity reaches zero.
 export const setCartLineQuantity = (
   lines: ICartLine[],
   productId: string,
-  serving: TServing | null,
+  modifierOptionIds: string[],
   quantity: number
 ): ICartLine[] => {
   if (!Number.isFinite(quantity)) {
     return lines
   }
 
+  const key = [...modifierOptionIds].sort().join(":")
+
   return lines
     .map((line) =>
-      line.product.id === productId && line.serving === serving
+      line.product.id === productId && [...line.modifierOptionIds].sort().join(":") === key
         ? { ...line, quantity: Math.min(MAX_CART_QUANTITY, Math.floor(quantity)) }
         : line
     )

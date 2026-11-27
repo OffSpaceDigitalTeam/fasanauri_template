@@ -11,6 +11,7 @@ export const formatPhoneDigits = (country: CountryCode, digits: string): string 
     if (template[characters.length] === " ") {
       characters.push(" ")
     }
+
     characters.push(digit)
   }
 

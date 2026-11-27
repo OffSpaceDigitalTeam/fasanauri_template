@@ -1,0 +1,68 @@
+[
+  {
+    "key": "salad",
+    "priceTetri": 950,
+    "imageKey": null,
+    "available": true,
+    "visible": true,
+    "modifierGroupKeys": [],
+    "translations": {
+      "ka": {
+        "name": "კიტრი-პომიდვრის სალათი ნიგვზით",
+        "description": "კიტრი-პომიდვრის სალათი ნიგვზით. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+      },
+      "en": {
+        "name": "Cucumber & tomato salad with walnuts",
+        "description": "Cucumber & tomato salad with walnuts. A sample menu description. Ingredients and portion details will be added with the final menu."
+      },
+      "ru": {
+        "name": "Салат из огурцов и помидоров с орехами",
+        "description": "Салат из огурцов и помидоров с орехами. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+      }
+    }
+  },
+  {
+    "key": "khinkali",
+    "priceTetri": 1200,
+    "imageKey": null,
+    "available": true,
+    "visible": true,
+    "modifierGroupKeys": [],
+    "translations": {
+      "ka": {
+        "name": "ხინკალი ქალაქური",
+        "description": "ხინკალი ქალაქური. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+      },
+      "en": {
+        "name": "City-style khinkali",
+        "description": "City-style khinkali. A sample menu description. Ingredients and portion details will be added with the final menu."
+      },
+      "ru": {
+        "name": "Хинкали городские",
+        "description": "Хинкали городские. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+      }
+    }
+  },
+  {
+    "key": "khachapuri",
+    "priceTetri": 1800,
+    "imageKey": null,
+    "available": true,
+    "visible": true,
+    "modifierGroupKeys": [],
+    "translations": {
+      "ka": {
+        "name": "ხაჭაპური იმერული",
+        "description": "ხაჭაპური იმერული. მენიუს ნიმუშის აღწერა. საბოლოო მენიუში დაემატება ინგრედიენტებისა და პორციის დეტალები."
+      },
+      "en": {
+        "name": "Imeretian khachapuri",
+        "description": "Imeretian khachapuri. A sample menu description. Ingredients and portion details will be added with the final menu."
+      },
+      "ru": {
+        "name": "Хачапури по-имеретински",
+        "description": "Хачапури по-имеретински. Пример описания для меню. Состав и размер порции будут добавлены в окончательном меню."
+      }
+    }
+  }
+]

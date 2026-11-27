@@ -17,6 +17,7 @@ test("localized installs share one identity and keep locale routes inside the st
     assert.equal(manifest.name, messages.Common.brand)
     assert.equal(manifest.display, "standalone")
     const origin = "https://restaurant.example"
+
     for (const targetLocale of LOCALES) {
       assert.ok(
         new URL(`/${targetLocale}/checkout`, origin).href.startsWith(
@@ -39,12 +40,15 @@ test("install icons have declared dimensions and an opaque mask safe logo", asyn
     assert.equal(metadata.width, size)
     assert.equal(metadata.height, size)
   }
+
   const { data, info } = await sharp("public/icons/app-maskable-512.png")
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
+
   for (let offset = 0; offset < data.length; offset += info.channels) {
     assert.equal(data[offset + 3], 255)
+
     if (data[offset] > 200) {
       const pixel = offset / info.channels
       const x = (pixel % info.width) - info.width / 2

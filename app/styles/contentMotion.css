@@ -1,0 +1,37 @@
+@media (prefers-reduced-motion: no-preference) {
+  .product-skeleton,
+  [data-slot="skeleton"]:not(.product-skeleton *) {
+    animation:
+      skeleton-in 180ms ease-out backwards,
+      skeleton-pulse 1800ms ease-in-out 180ms infinite;
+  }
+
+  .product-skeleton [data-slot="skeleton"] {
+    animation: none;
+  }
+}
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes reveal-opacity {
+  from {
+    opacity: 0;
+  }
+}

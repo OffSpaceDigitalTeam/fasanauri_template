@@ -1,28 +1,32 @@
-import { MAX_CART_QUANTITY } from "@/constants"
+import { MAX_CART_LINES, MAX_CART_QUANTITY } from "@/constants"
+import { getCartLineKey } from "@/lib/cart/getCartLineKey"
+import { validateModifierSelection } from "@/lib/cart/validateModifierSelection"
 import type { ICartLine } from "@/types/cart"
 
-// merges matching product and serving identities while enforcing the cart quantity limit.
 export const addCartLine = (lines: ICartLine[], item: ICartLine): ICartLine[] => {
-  const { product, serving, quantity } = item
   if (
-    !Number.isFinite(quantity) ||
-    quantity < 1 ||
-    (product.kind === "beverage" && !serving) ||
-    (product.kind === "food" && serving !== null)
+    !Number.isFinite(item.quantity) ||
+    item.quantity < 1 ||
+    !validateModifierSelection(item.product.modifierGroups, item.modifierOptionIds) ||
+    (lines.length > 0 && lines[0].product.locationId !== item.product.locationId)
   ) {
     return lines
   }
-  const matches = (line: ICartLine): boolean => {
-    return line.product.id === product.id && line.serving === serving
-  }
-  const boundedQuantity = Math.min(MAX_CART_QUANTITY, Math.floor(quantity))
-  if (lines.some(matches)) {
+
+  const key = getCartLineKey(item)
+  const quantity = Math.min(MAX_CART_QUANTITY, Math.floor(item.quantity))
+
+  if (lines.some((line) => getCartLineKey(line) === key)) {
     return lines.map((line) =>
-      matches(line)
-        ? { ...line, quantity: Math.min(MAX_CART_QUANTITY, line.quantity + boundedQuantity) }
+      getCartLineKey(line) === key
+        ? { ...item, quantity: Math.min(MAX_CART_QUANTITY, line.quantity + quantity) }
         : line
     )
   }
 
-  return [...lines, { product, serving, quantity: boundedQuantity }]
+  if (lines.length >= MAX_CART_LINES) {
+    return lines
+  }
+
+  return [...lines, { ...item, modifierOptionIds: [...item.modifierOptionIds].sort(), quantity }]
 }

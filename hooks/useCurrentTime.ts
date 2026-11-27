@@ -10,6 +10,7 @@ export const useCurrentTime = (active: boolean): number => {
     if (!active) {
       return
     }
+
     const timer = window.setInterval(() => setNow(Date.now()), ORDER_CLOCK_TICK_MS)
 
     return () => window.clearInterval(timer)

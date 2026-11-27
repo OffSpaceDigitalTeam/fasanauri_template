@@ -1,19 +1,11 @@
-import type { EPlace } from "@/constants/placeIds"
-import type { TLocalizedTitle } from "@/types/menu"
+import type { ILocation } from "@/types/api/catalog"
 
-export interface IPlace {
-  id: EPlace
-  title: TLocalizedTitle
+export interface IPlace extends Omit<ILocation, "latitude" | "longitude"> {
+  latitude: number
+  longitude: number
   imageURL: string
   mapsURL: string
 }
-
-export interface IPlaceContact {
-  address: TLocalizedTitle
-  phones: string[]
-  email: string
-}
-
 export interface IPlaceGalleryImage {
   id: string
   imageURL: string

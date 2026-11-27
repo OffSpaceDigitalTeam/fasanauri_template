@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { checkoutSchema } from "@/schemas/checkoutSchema"
+import { checkoutSchema } from "@/schemas/checkout/checkoutSchema"
 
 const details = { name: "Demo Guest", phone: "+995 555 123 456", address: "Sample street 12" }
 
@@ -10,8 +10,10 @@ test("checkout trims contact details and accepts Georgian local and internationa
     name: "  Demo Guest  ",
     address: "  Sample street 12  ",
   })
+
   assert.equal(parsed.name, "Demo Guest")
   assert.equal(parsed.address, "Sample street 12")
+
   for (const phone of ["555123456", "+995 (555) 123-456", "+1 213 373 4253", "+44 20 7946 0018"]) {
     assert.equal(checkoutSchema.safeParse({ ...details, phone }).success, true, phone)
   }
@@ -37,9 +39,11 @@ test("checkout enforces trimmed name boundaries and rejects missing or oversized
   for (const name of ["", " ", "A", "  A  ", "A".repeat(101)]) {
     assert.equal(checkoutSchema.safeParse({ ...details, name }).success, false)
   }
+
   for (const name of ["AB", "A".repeat(100)]) {
     assert.equal(checkoutSchema.safeParse({ ...details, name }).success, true)
   }
+
   for (const address of ["", "    ", "abc", "A".repeat(301)]) {
     assert.equal(checkoutSchema.safeParse({ ...details, address }).success, false)
   }

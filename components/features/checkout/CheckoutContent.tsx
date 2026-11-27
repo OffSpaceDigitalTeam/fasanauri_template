@@ -3,32 +3,29 @@
 import type { ReactElement } from "react"
 
 import { Clock3 } from "lucide-react"
-import { useState } from "react"
+import { useCheckout } from "@/hooks/checkout/useCheckout"
 import { useTranslations } from "next-intl"
 
-import CartItems from "@/components/features/cart/CartItems"
-import OrderFlow from "@/components/features/cart/OrderFlow"
-import OrderNotificationPermission from "@/components/features/cart/OrderNotificationPermission"
+import CartItems from "@/components/features/cart/items/CartItems"
+import OrderFlow from "@/components/features/checkout/OrderFlow"
+import OrderNotificationPermission from "@/components/features/orders/notifications/OrderNotificationPermission"
 import CheckoutTotal from "@/components/features/checkout/CheckoutTotal"
-import CheckoutForm from "@/components/features/checkout/CheckoutForm"
+import CheckoutForm from "@/components/features/checkout/form/CheckoutForm"
 import { Button, buttonVariants } from "@/components/ui/button"
-import { useCart } from "@/hooks/useCart"
-import { Link } from "@/i18n/navigation"
-import type { TCheckoutValues } from "@/types/checkout"
+import { useCart } from "@/hooks/cart/useCart"
+import PlaceLink from "@/components/shared/navigation/PlaceLink"
+import { CHECKOUT_GRID_CLASS_NAME } from "@/constants/checkoutLayout"
+import CheckoutLoading from "@/components/features/checkout/CheckoutLoading"
+import { useOptionalCatalog } from "@/hooks/useOptionalCatalog"
 
 const CheckoutContent = (): ReactElement => {
   const t = useTranslations("Checkout")
   const cart = useTranslations("Cart")
   const count = useCart((state) => state.count)
-  const submitDemoOrder = useCart((state) => state.submitDemoOrder)
   const setCartOpen = useCart((state) => state.setCartOpen)
   const ready = useCart((state) => state.ready)
-  const [completed, setCompleted] = useState(false)
-  const complete = (values: TCheckoutValues): void => {
-    if (submitDemoOrder(values.note)) {
-      setCompleted(true)
-    }
-  }
+  const catalog = useOptionalCatalog()
+  const { completed, error, complete } = useCheckout()
 
   const viewPendingOrder = (): void => {
     setCartOpen(true)
@@ -57,14 +54,18 @@ const CheckoutContent = (): ReactElement => {
         <div className="w-full max-w-sm">
           <OrderNotificationPermission prompt />
         </div>
-        <Link
+        <PlaceLink
           href="/"
           className={buttonVariants({ className: "mt-3 h-11" })}
         >
           {cart("continue")}
-        </Link>
+        </PlaceLink>
       </main>
     )
+  }
+
+  if (!ready && catalog) {
+    return <CheckoutLoading />
   }
 
   return (
@@ -73,7 +74,7 @@ const CheckoutContent = (): ReactElement => {
       className="site-container py-6 md:flex md:flex-1 md:flex-col md:py-8"
     >
       {/* keeps the columns close together and lets the document own scrolling. */}
-      <div className="mx-auto grid w-full max-w-[86rem] items-start gap-4 md:flex-1 md:grid-cols-[minmax(18rem,1fr)_minmax(0,1.1fr)] lg:grid-cols-[minmax(16rem,1fr)_minmax(0,1.1fr)_minmax(16rem,1fr)] xl:gap-5">
+      <div className={CHECKOUT_GRID_CLASS_NAME}>
         <div className="space-y-4">
           <section
             aria-label={t("details")}
@@ -86,6 +87,14 @@ const CheckoutContent = (): ReactElement => {
               disabled={!ready || count === 0}
             />
           </section>
+          {error && (
+            <p
+              role="alert"
+              className="text-sm text-destructive"
+            >
+              {t(error)}
+            </p>
+          )}
           <CheckoutTotal />
         </div>
         <section
@@ -93,14 +102,14 @@ const CheckoutContent = (): ReactElement => {
           className="w-full min-w-0"
         >
           <h2 className="text-lg font-medium">{t("summary")}</h2>
-          <CartItems compact />
+          <CartItems checkout />
           {ready && count === 0 && (
-            <Link
+            <PlaceLink
               href="/"
               className={buttonVariants({ variant: "outline", className: "h-11" })}
             >
               {cart("continue")}
-            </Link>
+            </PlaceLink>
           )}
         </section>
         <aside

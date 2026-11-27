@@ -6,11 +6,15 @@ import { notFound } from "next/navigation"
 import { locale as getLocale } from "next/root-params"
 
 import "@/app/globals.css"
-import SiteHeader from "@/components/shared/SiteHeader"
-import SiteFooter from "@/components/shared/SiteFooter"
+import SiteHeader from "@/components/shared/navigation/SiteHeader"
+import SiteFooter from "@/components/shared/navigation/SiteFooter"
 import AppIntlProvider from "@/components/shared/AppIntlProvider"
-import ThemeProvider from "@/components/shared/ThemeProvider"
+import PageBackdrop from "@/components/shared/PageBackdrop"
+import ThemeProvider from "@/components/shared/theme/ThemeProvider"
 import CartRuntime from "@/components/features/cart/CartRuntime"
+import CatalogLayout from "@/components/shared/catalog/CatalogLayout"
+import { Suspense } from "react"
+import SiteShellLoading from "@/components/shared/navigation/SiteShellLoading"
 import { Toaster } from "@/components/ui/sonner"
 import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
@@ -68,20 +72,27 @@ const LocaleLayout = async ({ children }: LayoutProps<"/[locale]">): Promise<Rea
         className="flex min-h-screen flex-col font-sans antialiased"
       >
         <AppIntlProvider locale={locale}>
+          <PageBackdrop />
           <ThemeProvider>
-            <CartRuntime />
-            <div className="flex min-h-svh flex-col">
-              <SiteHeader />
-              {children}
-            </div>
-            <SiteFooter />
-            <Toaster
-              position="bottom-right"
-              offset={32}
-              mobileOffset={16}
-              gap={12}
-              containerAriaLabel={t("notifications")}
-            />
+            <CatalogLayout>
+              <Suspense>
+                <CartRuntime />
+              </Suspense>
+              <div className="flex min-h-svh flex-col">
+                <Suspense fallback={<SiteShellLoading />}>
+                  <SiteHeader />
+                </Suspense>
+                {children}
+              </div>
+              <SiteFooter />
+              <Toaster
+                position="bottom-right"
+                offset={32}
+                mobileOffset={16}
+                gap={12}
+                containerAriaLabel={t("notifications")}
+              />
+            </CatalogLayout>
           </ThemeProvider>
         </AppIntlProvider>
       </body>

@@ -3,16 +3,17 @@
 import type { ReactElement } from "react"
 
 import { useTranslations } from "next-intl"
-import CartItems from "@/components/features/cart/CartItems"
+import CartItems from "@/components/features/cart/items/CartItems"
 import CartSummary from "@/components/features/cart/CartSummary"
-import CtaPattern from "@/components/shared/CtaPattern"
+import CtaPattern from "@/components/shared/media/CtaPattern"
 import { buttonVariants } from "@/components/ui/button"
-import { useCart } from "@/hooks/useCart"
-import { Link } from "@/i18n/navigation"
+import { useCart } from "@/hooks/cart/useCart"
+import PlaceLink from "@/components/shared/navigation/PlaceLink"
 
 const CartPageContent = (): ReactElement => {
   const t = useTranslations("Cart")
   const count = useCart((state) => state.count)
+  const placeId = useCart((state) => state.lines[0]?.product.locationId)
 
   return (
     <main
@@ -24,23 +25,25 @@ const CartPageContent = (): ReactElement => {
       <CartSummary />
       <div className="mt-6 flex flex-col gap-3">
         {count > 0 && (
-          <Link
+          <PlaceLink
             href="/checkout"
+            placeId={placeId}
             className={buttonVariants({ className: "relative isolate h-11 overflow-hidden" })}
           >
             <CtaPattern />
             {t("checkout")}
-          </Link>
+          </PlaceLink>
         )}
-        <Link
+        <PlaceLink
           href="/"
+          placeId={placeId}
           className={buttonVariants({
             variant: "outline",
             className: "relative isolate h-11 overflow-hidden",
           })}
         >
           {t("continue")}
-        </Link>
+        </PlaceLink>
       </div>
     </main>
   )

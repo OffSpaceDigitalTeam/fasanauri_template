@@ -4,13 +4,14 @@ import type { StoreApi } from "zustand/vanilla"
 import { CART_STORAGE_KEY } from "@/constants"
 import { addCartLine } from "@/lib/cart/addCartLine"
 import { getCartTotal } from "@/lib/cart/getCartTotal"
-import { createDemoOrders } from "@/lib/cart/createDemoOrders"
-import { createOrderActions } from "@/lib/cart/createOrderActions"
+import { localizeCartLines } from "@/lib/cart/localizeCartLines"
+import { createDemoOrders } from "@/api/mock/orders/createDemoOrders"
+import { createOrderActions } from "@/api/mock/orders/createOrderActions"
+import { createSubmittedOrder } from "@/api/mock/orders/createSubmittedOrder"
 import { setCartLineQuantity } from "@/lib/cart/setCartLineQuantity"
-import { productDetailsCache } from "@/lib/menu/productDetailsCache"
 import { updateProductDialogURL } from "@/lib/menu/updateProductDialogURL"
-import { cartStorageSchema } from "@/schemas/cartStorageSchema"
-import { orderNoteSchema } from "@/schemas/orderNoteSchema"
+import { cartStorageSchema } from "@/schemas/cart/cartStorageSchema"
+import { orderNoteSchema } from "@/schemas/checkout/orderNoteSchema"
 import type { ICartLine, ICartStore, TCartStorage } from "@/types/cart"
 
 export const createCartStore = (
@@ -24,9 +25,9 @@ export const createCartStore = (
         count: lines.reduce((total, line) => total + line.quantity, 0),
         totalMinor: getCartTotal(lines),
       })
+
       if (ready) {
         try {
-          // keeps the existing array format so previously saved demo carts remain compatible.
           getStorage().setItem(CART_STORAGE_KEY, JSON.stringify(lines))
         } catch {
           // storage restrictions must not prevent in memory cart operations.
@@ -44,24 +45,29 @@ export const createCartStore = (
       pendingOrders: [],
       selectedOrderId: null,
       cartTab: "order",
-      hydrate: (demoImageURL): void => {
+      hydrate: (demoImageURL, locale): void => {
         if (get().ready) {
           return
         }
+
         let lines: ICartLine[] = []
+
         try {
           const saved = getStorage().getItem(CART_STORAGE_KEY)
           const value: unknown = saved ? JSON.parse(saved) : []
           const parsed = cartStorageSchema.safeParse(value)
+
           if (parsed.success) {
             lines = parsed.data.reduce<ICartLine[]>(addCartLine, [])
           }
         } catch {
           // malformed or inaccessible storage restores an empty demo cart.
         }
+
         updateLines(lines, true)
+
         if (demoImageURL) {
-          const pendingOrders = createDemoOrders(demoImageURL)
+          const pendingOrders = createDemoOrders(demoImageURL, Date.now(), locale)
           set({ pendingOrders, selectedOrderId: pendingOrders[0].id })
         }
       },
@@ -70,10 +76,35 @@ export const createCartStore = (
           updateLines(addCartLine(get().lines, line))
         }
       },
-      setQuantity: (productId, serving, quantity): void => {
+      setQuantity: (productId, modifierOptionIds, quantity): void => {
         if (get().ready) {
-          updateLines(setCartLineQuantity(get().lines, productId, serving, quantity))
+          updateLines(setCartLineQuantity(get().lines, productId, modifierOptionIds, quantity))
         }
+      },
+      replaceLines: (lines): void => {
+        if (get().ready) {
+          const parsed = cartStorageSchema.safeParse(lines)
+
+          if (parsed.success) {
+            updateLines(parsed.data)
+          }
+        }
+      },
+      localizeMenu: (menu): void => {
+        const current = get()
+        const lines = localizeCartLines(current.lines, menu)
+
+        if (lines !== current.lines) {
+          updateLines(lines)
+        }
+
+        set({
+          pendingOrders: current.pendingOrders.map((order) => {
+            const localized = localizeCartLines(order.lines, menu)
+
+            return localized === order.lines ? order : { ...order, lines: localized }
+          }),
+        })
       },
       clearCart: (): void => {
         if (get().ready) {
@@ -81,30 +112,20 @@ export const createCartStore = (
         }
       },
       submitDemoOrder: (note): boolean => {
-        const { ready, lines, count, totalMinor, pendingOrders } = get()
+        const { ready, lines, count, pendingOrders } = get()
         const parsedNote = orderNoteSchema.safeParse(note)
+
         if (!ready || count === 0 || !parsedNote.success) {
           return false
         }
+
         const orderId = Math.max(0, ...pendingOrders.map((order) => order.id)) + 1
 
         // submitted demo orders stay in session memory and never contain checkout contact fields.
         set({
           pendingOrders: [
             ...pendingOrders,
-            {
-              id: orderId,
-              status: "pending",
-              lines: structuredClone(lines),
-              count,
-              totalMinor,
-              deliveryFeeMinor: null,
-              estimatedMinutes: null,
-              estimatedArrivalAt: null,
-              declineReason: null,
-              createdAt: new Date().toISOString(),
-              note: parsedNote.data ?? "",
-            },
+            createSubmittedOrder(lines, orderId, parsedNote.data ?? ""),
           ],
           selectedOrderId: orderId,
           cartTab: "pending",
@@ -118,8 +139,9 @@ export const createCartStore = (
         set({ cartOpen, ...(cartOpen ? { cartTab } : {}) })
       },
       openProduct: (line): void => {
-        productDetailsCache.set(line.product.id, line.product)
-        updateProductDialogURL(line.product.id, line.serving)
+        updateProductDialogURL(line.product.id, line.modifierOptionIds, line.product.locationId, {
+          editing: true,
+        })
       },
     }
   })

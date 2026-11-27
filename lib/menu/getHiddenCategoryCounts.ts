@@ -1,4 +1,4 @@
-import type { IHiddenCategoryCounts } from "@/types/menu"
+import type { IHiddenCategoryCounts } from "@/types/menu/menu"
 
 export const getHiddenCategoryCounts = (
   visible: number[],

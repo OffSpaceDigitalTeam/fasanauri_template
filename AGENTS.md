@@ -23,13 +23,13 @@ If guidance conflicts, security constraints take precedence, then this file, the
 
 ## Core engineering rules
 
-- Always use TypeScript with strict typing. Never use `any` when the type is unknown; narrow `unknown` instead.
+- Use strict TypeScript. Narrow `unknown` and prefer inference or annotations to type assertions. ESLint rejects explicit `any` and regular type assertions in first-party TypeScript.
 - Use absolute `@/` imports for repository modules. There is no `src/` directory.
 - Prefer `const` over `let` and ES modules over CommonJS.
 - Require explicit return types for named functions, components, hooks, and exported utilities. Allow inferred return types for contextually typed inline callbacks. Preserve generated-code conventions.
 - Use arrow functions for components, hooks, utilities, and handlers. Next.js convention files may use function declarations when that matches the installed framework documentation.
 - Prefix interfaces with `I` and type aliases with `T`.
-- Use `IProps` for a component's file-local props interface. Imported shared props interfaces retain their domain names. Prefix enums with `E`, keep them under `constants/`, and use enums for category identifiers.
+- Use `IProps` for a component's file-local props interface. Imported shared props interfaces retain their domain names. Prefix enums with `E`, keep them under `constants/`, and use enums for synthetic category filters. Catalog category and location identifiers are backend supplied UUID strings.
 - Use the imported `ReactElement` type for component return types instead of `React.JSX.Element`. Import `ReactNode` when a component accepts React children.
 - Name image URL fields `imageURL` in domain types, API responses, fixtures, and application props.
 - Prefer named exports for utilities, hooks, schemas, and stores. React component files use a default export with one blank line before the export.
@@ -67,8 +67,8 @@ If guidance conflicts, security constraints take precedence, then this file, the
 
 - Use the App Router and prefer Server Components.
 - Add `"use client"` only at the smallest boundary that needs browser state or interactivity.
-- Read database data in Server Components or focused helpers under `lib/db/queries/`.
-- Use Server Actions for application mutations and Route Handlers for public HTTP boundaries such as payment webhooks and delivery integrations.
+- Read backend data through focused server only helpers under `api/server/`. Keep all backend transport, adapters, and development service fixtures under `api/`. Comments at fixture boundaries must explain that the actual backend replaces them when ready.
+- Use Route Handlers under `app/api/` as thin same origin HTTP boundaries that call `api/server/`. The customer backend contracts belong to the external backend. Do not invent order, payment, or delivery endpoints before their contracts exist.
 - Use native `fetch` for external HTTP. Use Next.js caching only where data may safely be shared; never cache cart, checkout, account, order, or admin data.
 - Pass only serializable props from Server Components to Client Components.
 - Use route-segment `loading.tsx`, `error.tsx`, and `not-found.tsx` where latency, failure, or absence is meaningful. Every session- or role-gated segment needs a representative loading state.
@@ -77,7 +77,7 @@ If guidance conflicts, security constraints take precedence, then this file, the
 ## Security boundaries
 
 - Follow `docs/security.md` for all authentication and authorization work.
-- Consult `docs/security.md` for current authentication and authorization status. Locale routing in `proxy.ts` provides no authentication guarantee; define authentication and staff authorization server boundaries before introducing protected routes.
+- Consult `docs/security.md` for current authentication and authorization status. Locale routing in `proxy.ts` provides no authentication guarantee. Customer login is outside the current scope and the admin application is a separate project.
 - Layouts and hidden controls are not mutation security boundaries. Every privileged Server Action and Route Handler must authenticate the actor, authorize the exact operation and target, validate input, and scope reads/writes server-side.
 - Server Actions accepting user input must parse it with the relevant Zod schema on the server, even when the client already validated it.
 - Never expose secrets or trust client-provided identity, role, price, stock, ownership, or totals.
@@ -106,7 +106,7 @@ If guidance conflicts, security constraints take precedence, then this file, the
 
 ## Imports and public APIs
 
-- Group external imports, repository imports, and type-only imports with blank lines where helpful. ESLint currently uses the Next.js presets; do not claim additional enforced rules without configuring them.
+- Group external imports, repository imports, and type-only imports with blank lines where helpful. ESLint extends the Next.js presets with statement spacing and TypeScript rules. Use ESLint to fix statement spacing and Prettier to format the result.
 - Do not create a barrel for every multi-file directory. Use `index.ts` only for a genuinely global or shared public API whose consumers should not know internal file layout, such as `constants/`, a reusable shared component package, or a stable feature boundary.
 - Keep barrels shallow and export only the intended public surface. Feature-internal and route-local code should use direct imports.
 - Do not add `optimizePackageImports` speculatively. Consult the installed Next.js documentation and add it only for a measured large-package import cost.
@@ -114,7 +114,7 @@ If guidance conflicts, security constraints take precedence, then this file, the
 ## Data and integrations
 
 - Consult `docs/architecture.md` and `ROADMAP.md` for provider decisions and integration readiness. Do not carry over integrations from the previous project without a product decision.
-- Keep database access and sensitive integrations in focused modules under `lib/` marked with `import "server-only"`; never instantiate drivers in presentation components. Keep these modules and server-only constants out of barrels consumed by client code, including `@/constants`.
+- Keep sensitive backend integrations in focused modules under `api/server/` marked with `import "server-only"`; never instantiate drivers in presentation components. Keep these modules and server-only constants out of barrels consumed by client code, including `@/constants`.
 - Keep future schemas and migrations in their integration-owned folders. Never edit an applied migration.
 - Calculate item prices, modifiers, availability, delivery eligibility, fees, discounts, and totals on the server.
 - Use integer minor units for money and centralize formatting. GEL is the initial display-currency assumption; confirm settlement currency before payment integration.
