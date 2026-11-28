@@ -5,7 +5,6 @@ import type { ReactElement } from "react"
 import { useLayoutEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 
-import placeholderFood from "@/assets/images/placeholder_food.webp"
 import CategoryCarouselItem from "@/components/features/menu/filters/CategoryCarouselItem"
 import {
   Carousel,
@@ -95,10 +94,9 @@ const CategoryCarousel = ({
           <CategoryCarouselItem
             id={ECategory.All}
             title={t("all")}
-            imageURL={placeholderFood.src}
+            imageURL={null}
             selected={!selected}
             compact={compact}
-            eager
             onSelect={onSelect}
           />
           {loading

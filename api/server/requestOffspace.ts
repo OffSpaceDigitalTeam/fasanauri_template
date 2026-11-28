@@ -3,6 +3,7 @@ import "server-only"
 import { connection } from "next/server"
 
 import { MENU_CACHE_SECONDS, LOCATIONS_CACHE_SECONDS, RESTAURANT_CACHE_SECONDS } from "@/constants"
+import { STOREFRONT_MENU_CACHE_TAG } from "@/constants/catalogCache"
 import { ApiError } from "@/api/apiError"
 
 export const requestOffspace = async (path: string, body?: unknown): Promise<Response | null> => {
@@ -32,6 +33,7 @@ export const requestOffspace = async (path: string, body?: unknown): Promise<Res
       throw new ApiError(503, "Invalid backend configuration")
     }
 
+    const menuRead = path.startsWith("/locations/") && path.includes("/menu")
     const cacheSeconds =
       body !== undefined
         ? 0
@@ -39,7 +41,7 @@ export const requestOffspace = async (path: string, body?: unknown): Promise<Res
           ? RESTAURANT_CACHE_SECONDS
           : path === "/locations" || path.startsWith("/locations?")
             ? LOCATIONS_CACHE_SECONDS
-            : path.startsWith("/locations/") && path.includes("/menu")
+            : menuRead
               ? MENU_CACHE_SECONDS
               : 0
 
@@ -51,7 +53,14 @@ export const requestOffspace = async (path: string, body?: unknown): Promise<Res
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       cache: cacheSeconds > 0 ? "force-cache" : "no-store",
-      ...(cacheSeconds > 0 ? { next: { revalidate: cacheSeconds } } : {}),
+      ...(cacheSeconds > 0
+        ? {
+            next: {
+              revalidate: cacheSeconds,
+              tags: menuRead ? [STOREFRONT_MENU_CACHE_TAG] : undefined,
+            },
+          }
+        : {}),
       signal: AbortSignal.timeout(10000),
       redirect: "error",
     })

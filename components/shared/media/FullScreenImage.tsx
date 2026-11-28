@@ -30,6 +30,8 @@ const FullScreenImage = ({ imageURL, alt }: IProps): ReactElement => {
     <div className="pointer-events-none relative flex h-full min-h-0 w-full items-center justify-center">
       <Image
         src={imageURL}
+        unoptimized={imageURL.startsWith("https://")}
+        referrerPolicy="no-referrer"
         alt={alt}
         fill={!dimensions}
         width={dimensions?.width}

@@ -79,18 +79,18 @@ export const useProductOrder = ({
     ? lines.find((line) => getCartLineKey(line) === originalKey)
     : undefined
 
-  const cartLine =
-    original ??
-    lines.find(
-      ({ product: entry }) => entry.id === product.id && entry.locationId === product.locationId
-    )
-
   const minimum = original ? 0 : 1
   const quantity = Math.max(minimum, selectedQuantity ?? original?.quantity ?? 1)
   const selection = { product, quantity, modifierOptionIds: optionIds }
   const targetKey = getCartLineKey(selection)
-  const target =
-    targetKey === originalKey ? undefined : lines.find((line) => getCartLineKey(line) === targetKey)
+  const matchingLine = lines.find((line) => getCartLineKey(line) === targetKey)
+  const target = targetKey === originalKey ? undefined : matchingLine
+  const cartLine =
+    original ??
+    matchingLine ??
+    lines.find(
+      ({ product: entry }) => entry.id === product.id && entry.locationId === product.locationId
+    )
 
   const action = getProductOrderAction(quantity, original?.quantity)
   const priceTetri = getCartLineUnitPrice(selection)

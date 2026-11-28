@@ -2,7 +2,7 @@ import type { ReactElement } from "react"
 import { useTranslations } from "next-intl"
 import { DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
-import CardImage from "@/components/shared/media/CardImage"
+import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import ProductOptionsSkeleton from "@/components/features/menu/details/ProductOptionsSkeleton"
 import { formatPrice } from "@/lib/formatPrice"
 import type { IProductSummary } from "@/types/menu/menu"
@@ -19,7 +19,7 @@ const ProductDialogSkeleton = ({ summary }: IProps): ReactElement => {
       {summary ? (
         <>
           <div className="relative h-(--product-image-height) shrink-0 bg-muted">
-            <CardImage
+            <ProductPhoto
               imageURL={summary.imageURL}
               alt=""
               sizes="(max-width: 767px) 100vw, 512px"

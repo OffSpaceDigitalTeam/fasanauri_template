@@ -77,7 +77,7 @@ If guidance conflicts, security constraints take precedence, then this file, the
 ## Security boundaries
 
 - Follow `docs/security.md` for all authentication and authorization work.
-- Consult `docs/security.md` for current authentication and authorization status. Locale routing in `proxy.ts` provides no authentication guarantee. Customer login is outside the current scope and the admin application is a separate project.
+- Consult `docs/security.md` for current authentication and authorization status. Staff sign in under `/admin`, and protected reads and writes independently verify identity and membership.
 - Layouts and hidden controls are not mutation security boundaries. Every privileged Server Action and Route Handler must authenticate the actor, authorize the exact operation and target, validate input, and scope reads/writes server-side.
 - Server Actions accepting user input must parse it with the relevant Zod schema on the server, even when the client already validated it.
 - Never expose secrets or trust client-provided identity, role, price, stock, ownership, or totals.

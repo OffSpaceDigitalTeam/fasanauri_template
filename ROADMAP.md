@@ -2,11 +2,12 @@
 
 ## Current scope
 
-Customer frontend for Pasanauri, localized in Georgian, English, and Russian. The admin panel is a separate project. Customer login is outside the near-term scope. The active phase is connecting the supplied external customer backend through the `api/` boundary.
+Storefront and staff admin for Pasanauri, localized in Georgian, English, and Russian. The active phase is connecting OffSpace through the `api/` boundary.
 
 ## Completed frontend preparation
 
 - Responsive App Router pages, translated UI, themes, loading/error states, and PWA presentation. Locale navigation restores the saved theme and retains it in memory when storage is unavailable.
+- Integrated staff sign-in at `/admin`, protected catalog management, and role-scoped OffSpace requests. Storefront layouts own guest cart and checkout.
 - Location-specific menus with dynamic backend IDs, localized text, nullable descriptions, tetri prices, and modifier groups/options.
 - Typed, validated restaurant, locations, menu, and read-only cart price-check contracts.
 - Server-only restaurant token transport and same-origin HTTP handlers, with development fixtures when no backend is configured.
@@ -26,7 +27,8 @@ Customer frontend for Pasanauri, localized in Georgian, English, and Russian. Th
 - [x] Align OffSpace server variables and the published menu priceMinor contract.
 - [x] Fetch the first item batch and overview together, append later 20-item batches through Load more, and reuse fetched modifier details. Give Home, About, Cart, and Checkout separate loading layouts.
 - [x] Render responsive catalogue columns before measurements enable virtualization. Align initial virtual rows across server and client rendering at restored scroll positions. Default required modifiers while preserving saved combinations and selection limits. Keep new combinations at a minimum quantity of one and reserve removal for saved combinations. Regression tests pass. Interactive browser verification remains pending.
-- [ ] Agree image resolution and gallery contracts, then replace placeholders and approve real catalog/location content.
+- [x] Connect owner product and category image uploads and display their public URLs from OffSpace.
+- [ ] Verify the deployed R2 bucket setup and agree the location gallery contract.
 - [ ] Approve addresses, schedules, maps, public contact information, social links, and legal text.
 
 ## 2. Add customer order contracts
@@ -41,7 +43,7 @@ The catalog audit covers restaurant identity, location reads, menu metadata, pag
 
 ## 3. Connect review, payment, and delivery
 
-- [ ] Consume restaurant review decisions from the external backend; staff screens remain in the admin project.
+- [ ] Connect restaurant review decisions to the admin Orders workspace.
 - [ ] Obtain a delivery quote and bind customer confirmation to the exact final amount.
 - [ ] Confirm payment provider and settlement currency, verify payment events, and handle retries idempotently.
 - [ ] Dispatch courier and start preparation after verified payment; expose authorized tracking.

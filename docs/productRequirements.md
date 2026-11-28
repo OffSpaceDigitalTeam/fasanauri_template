@@ -2,7 +2,7 @@
 
 ## Scope and routes
 
-A Georgian restaurant customer website with Georgian, English, and Russian interfaces. The admin panel is maintained in a separate project. Customer login is not planned for the current scope.
+A Georgian restaurant storefront with a staff admin panel and Georgian, English, and Russian interfaces.
 
 | Route                                  | Behavior                                                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -13,6 +13,16 @@ A Georgian restaurant customer website with Georgian, English, and Russian inter
 | `/[locale]/terms`, `/[locale]/privacy` | Server queried localized legal records awaiting approved content                                                 |
 
 Unknown routes, including the removed login route, use the localized not-found state.
+
+Staff sign in at `/admin` in Georgian, `/en/admin` in English, and `/ru/admin` in Russian. The verified restaurant workspace provides Orders and Menu pages. Admin pages use storefront branding and design components with staff navigation and controls.
+
+- Place a storefront link immediately after Sign out. Preserve the selected language and location when returning to the storefront.
+- Keep the admin category list visible beside the product grid on desktop. Fit three product cards per row from 1024 pixels and four from 1536 pixels, with matching loading cards. Above the grid on narrower screens, let staff toggle the category list and close it after selection. Animate opening and closing for the category panel and option groups, respecting reduced motion.
+- Show the price and availability badge directly below the photo in preview and edit mode. Keep the price input labeled for assistive technology and turn off remembered form suggestions. Put the category grid in the editor's main scroll area. Use three columns and match the catalog search field. Scroll the preview to the end of Manage option groups when it opens.
+- Use an Available switch that covers every location serving the item's menu. Preview availability and existing product saves immediately, allow another change while a save is pending, and send the latest queued change after any issued write finishes.
+- On Save changes in the product editor, show a compact bottom-right toast with a spinner. Update the same toast to show success or a red error when the latest save finishes.
+- Let owners choose or drop a JPEG, PNG, or WebP photo up to 5 MiB, open its full-size preview, replace it, or remove it. Show the upload hint as plain text. If the product saves and its photo upload fails, show a short retry message for up to 20 seconds and keep the selected photo in the editor.
+- Give the category editor the same photo controls. Publish the saved category photo across locations that share the menu and across all locales. A failed upload keeps the selected file available for retry against the saved category.
 
 On an initial visit without a locale prefix or saved language choice, select the browser preferred supported language from Accept-Language, including regional variants. Fall back to Georgian when no supported language matches. Preserve explicit localized links and saved language selections over automatic detection, along with the requested path and query parameters.
 
@@ -35,7 +45,7 @@ On an initial visit without a locale prefix or saved language choice, select the
 - Allow the category picker to collapse into one row with search on the left and scrollable category titles on the right. Inset the scrolling area and fade clipped titles at the edges. Keep the current categories in view as the layout switches and disable the active category button.
 - Render backend category order, names, item prices, nullable descriptions, and modifier groups. Do not synthesize popularity, bottle/glass types, or availability for other locations.
 - Modifier controls show the selection limits and price deltas. Preserve valid saved combinations. Otherwise select the first options in catalog order up to each required group's minimum, leaving optional groups empty. Prevent selections above the maximum and require the minimum before saving. The server validates them again during pricing.
-- Keep shared food and location placeholders until media contracts and approved images exist. Never treat `imageKey` as a URL. Sharing remains behind its existing feature flag.
+- Display public product and category photos returned by OffSpace. Show a crossed-image icon for products without a photo and the shared admin grid icon for categories without a photo, including All dishes. Location imagery uses shared placeholders. Sharing remains behind its existing feature flag.
 
 ## Cart and checkout
 
@@ -56,7 +66,7 @@ On an initial visit without a locale prefix or saved language choice, select the
 
 Development mode retains sample pending, confirmation-required, confirmed, courier, declined, and delivered states. These are UI fixtures, not backend order contracts. New demo submissions start pending without a delivery quote. Simulated acceptance adds a sample fee and arrival estimate; customer confirmation never implies payment or dispatch.
 
-The drawer separates editable selections from submitted snapshots. Active orders are grouped by on-the-way, confirmation-required, and pending states, newest first in each group. The View order history button below the active orders opens a dialog with delivered and declined orders, newest first. Search matches order numbers, item names, and statuses. Details show items, modifiers, food total, delivery, note, and any decline reason. Declined orders retain the food breakdown but do not show a payable delivery total.
+The drawer separates editable selections from submitted snapshots. Active orders are grouped by on-the-way, confirmation-required, and pending states, newest first in each group. When there are delivered or declined orders, View order history stays at the bottom of the drawer while active orders scroll. It opens a dialog with those past orders, newest first. Search matches order numbers, item names, and statuses. Details show items, modifiers, food total, delivery, note, and any decline reason. Declined orders retain the food breakdown but do not show a payable delivery total.
 
 Floating notices prioritize courier deliveries and the highest-priority waiting state. They collapse, adapt to open sidebars, and use a carousel when needed. Mobile drawers hide the dock. In-page status remains usable without native notification permission. Sound and optional browser notifications contain no private checkout content. No background push or real-time event source is connected.
 

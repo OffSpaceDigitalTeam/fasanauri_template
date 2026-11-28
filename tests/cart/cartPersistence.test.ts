@@ -75,3 +75,22 @@ test("blocked storage allows memory operations and new stores restore only cart 
   assert.deepEqual(restored.getState().lines, [line])
   assert.equal(restored.getState().cartOpen, false)
 })
+
+test("restored product photos must match the product's R2 key", () => {
+  const imageKey = `sample-dish-${line.product.id}.webp`
+  const imageURL = `https://pub-abc123.r2.dev/${imageKey}`
+  const saved = { ...line, product: { ...line.product, imageKey, imageURL } }
+  const restore = (imageURL: string) => {
+    const store = createCartStore(() => ({
+      getItem: () => JSON.stringify([{ ...saved, product: { ...saved.product, imageURL } }]),
+      setItem: () => {},
+    }))
+
+    store.getState().hydrate()
+
+    return store.getState().lines
+  }
+
+  assert.deepEqual(restore(imageURL), [saved])
+  assert.deepEqual(restore("https://pub-abc123.r2.dev/different.webp"), [])
+})

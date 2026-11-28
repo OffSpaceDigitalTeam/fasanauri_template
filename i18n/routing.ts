@@ -8,3 +8,5 @@ export const routing = defineRouting({
   localePrefix: "always",
   localeDetection: true,
 })
+
+export const adminRouting = defineRouting({ ...routing, localePrefix: "as-needed" })

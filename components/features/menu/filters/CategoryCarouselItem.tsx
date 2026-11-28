@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react"
 
-import CardImage from "@/components/shared/media/CardImage"
+import CategoryThumbnail from "@/components/shared/catalog/CategoryThumbnail"
 import { Button } from "@/components/ui/button"
 import { CarouselItem } from "@/components/ui/carousel"
 import { cn } from "@/lib/utils"
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 interface IProps {
   id: string
   title: string
-  imageURL: string
+  imageURL: string | null
   selected: boolean
   compact: boolean
   eager?: boolean
@@ -50,14 +50,13 @@ const CategoryCarouselItem = ({
         )}
       >
         {!compact && (
-          <span className="relative grid aspect-square w-full shrink-0 overflow-hidden rounded-lg">
-            <CardImage
-              imageURL={imageURL}
-              alt=""
-              sizes="(max-width: 639px) 76px, 92px"
-              eager={eager}
-            />
-          </span>
+          <CategoryThumbnail
+            imageURL={imageURL}
+            sizes="(max-width: 639px) 76px, 92px"
+            selected={selected}
+            eager={eager}
+            className="aspect-square w-full rounded-lg"
+          />
         )}
         <span
           className={cn(

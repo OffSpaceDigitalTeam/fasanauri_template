@@ -3,7 +3,7 @@ import type { ReactElement } from "react"
 
 import { useLocale, useTranslations } from "next-intl"
 
-import CardImage from "@/components/shared/media/CardImage"
+import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import OrderLineOptions from "@/components/shared/OrderLineOptions"
 import QuantityPrice from "@/components/shared/quantity/QuantityPrice"
 import { formatPrice } from "@/lib/formatPrice"
@@ -20,7 +20,7 @@ const PendingOrderLine = ({ line }: IProps): ReactElement => {
   return (
     <li className="group/card flex gap-3 border-b py-4 last:border-0">
       <div className="relative size-20 shrink-0 overflow-hidden rounded-md">
-        <CardImage
+        <ProductPhoto
           imageURL={line.product.imageURL}
           alt={line.product.name}
           sizes="80px"

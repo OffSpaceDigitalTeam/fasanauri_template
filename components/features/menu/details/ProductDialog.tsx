@@ -8,8 +8,7 @@ import { MAX_CART_QUANTITY, SHOW_SHARE_BUTTON } from "@/constants"
 import ProductDialogActions from "@/components/features/menu/details/ProductDialogActions"
 import ProductModifierGroup from "@/components/features/menu/details/ProductModifierGroup"
 import ProductOptionsSkeleton from "@/components/features/menu/details/ProductOptionsSkeleton"
-import ImageViewer from "@/components/shared/media/ImageViewer"
-import CardImage from "@/components/shared/media/CardImage"
+import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import ProductShare from "@/components/features/menu/sharing/ProductShare"
 import { Button } from "@/components/ui/button"
 import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -77,19 +76,14 @@ const ProductDialog = ({
     <>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(var(--radius-xl)-1px)]">
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <ImageViewer
+          <ProductPhoto
             imageURL={product.imageURL}
-            alt={t("placeholderImage", { title: product.name })}
-            title={product.name}
+            alt={product.name}
+            viewerTitle={product.name}
+            eager
+            sizes="(max-width: 767px) 100vw, 512px"
             className="relative block h-(--product-image-height) w-full shrink-0 overflow-hidden bg-muted"
-          >
-            <CardImage
-              imageURL={product.imageURL}
-              alt={t("placeholderImage", { title: product.name })}
-              eager
-              sizes="(max-width: 767px) 100vw, 512px"
-            />
-          </ImageViewer>
+          />
           <div className="space-y-4 p-4 sm:p-6">
             <DialogHeader>
               <DialogTitle className="pr-2 text-xl leading-7 font-bold">{product.name}</DialogTitle>

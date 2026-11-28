@@ -1,18 +1,48 @@
 .theme-changing,
 .theme-changing *,
 .theme-changing *::before,
-.theme-changing *::after {
-  transition-property: all !important;
+.theme-changing *::after,
+.theme-changing *::placeholder {
+  transition-property:
+    color, background-color, border-color, outline-color, box-shadow, fill, stroke, accent-color,
+    caret-color, text-decoration-color, scrollbar-color !important;
   transition-duration: 200ms !important;
   transition-delay: 0ms !important;
   transition-timing-function: ease !important;
+}
+
+.theme-crossfade,
+.theme-crossfade *,
+.theme-crossfade *::before,
+.theme-crossfade *::after,
+.theme-crossfade *::placeholder {
+  transition-property: none !important;
+}
+
+.theme-crossfade::view-transition {
+  pointer-events: none;
+}
+
+.theme-crossfade::view-transition-group(root) {
+  animation-duration: 200ms;
+}
+
+.theme-crossfade::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-crossfade::view-transition-new(root) {
+  animation: reveal-opacity 200ms ease both;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .theme-changing,
   .theme-changing *,
   .theme-changing *::before,
-  .theme-changing *::after {
+  .theme-changing *::after,
+  .theme-changing *::placeholder {
     transition-duration: 0ms !important;
   }
 }

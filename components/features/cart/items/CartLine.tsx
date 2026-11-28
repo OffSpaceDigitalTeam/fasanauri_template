@@ -10,7 +10,7 @@ import CartAddedToast from "@/components/features/cart/feedback/CartAddedToast"
 import { useTranslations } from "next-intl"
 import QuantityControl from "@/components/shared/quantity/QuantityControl"
 import OrderLineOptions from "@/components/shared/OrderLineOptions"
-import CardImage from "@/components/shared/media/CardImage"
+import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import CartProductTitle from "@/components/features/cart/items/CartProductTitle"
 import CartRemoveDialog from "@/components/features/cart/items/CartRemoveDialog"
 import { useCart } from "@/hooks/cart/useCart"
@@ -26,7 +26,6 @@ interface IProps {
 
 const CartLine = ({ line, showDescription = false, checkout = false }: IProps): ReactElement => {
   const t = useTranslations("Cart")
-  const menu = useTranslations("Menu")
   const setQuantity = useCart((state) => state.setQuantity)
   const openProduct = useCart((state) => state.openProduct)
   const [removalOpen, setRemovalOpen] = useState(false)
@@ -81,9 +80,8 @@ const CartLine = ({ line, showDescription = false, checkout = false }: IProps): 
           checkout ? "size-17 sm:size-20" : "size-16 sm:size-20"
         )}
       >
-        <CardImage
+        <ProductPhoto
           imageURL={line.product.imageURL}
-          alt={menu("placeholderImage", { title })}
           sizes={checkout ? "(max-width: 639px) 68px, 80px" : "(max-width: 639px) 64px, 80px"}
         />
       </button>

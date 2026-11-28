@@ -1,19 +1,21 @@
 "use client"
 
 import { Moon, Sun } from "lucide-react"
-import { useTheme } from "@/hooks/theme/useTheme"
 import { useTranslations } from "next-intl"
 import type { ReactElement } from "react"
 
 import { Button } from "@/components/ui/button"
+import { getThemeStore } from "@/lib/theme/getThemeStore"
 import { transitionTheme } from "@/lib/theme/transitionTheme"
 
 const ThemeSwitcher = (): ReactElement => {
-  const { theme, setTheme } = useTheme()
   const t = useTranslations("Common")
 
   const toggleTheme = (): void => {
-    transitionTheme(() => setTheme(theme === "dark" ? "light" : "dark"))
+    transitionTheme(() => {
+      const { theme, setTheme } = getThemeStore().getState()
+      setTheme(theme === "dark" ? "light" : "dark")
+    })
   }
 
   return (

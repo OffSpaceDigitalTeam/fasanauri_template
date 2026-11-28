@@ -45,6 +45,7 @@ export interface IMenuItem {
   description: string | null
   priceMinor: number
   imageKey: string | null
+  imageURL?: string | null
   sortOrder: number
   modifierGroups: IModifierGroup[]
 }
@@ -52,6 +53,7 @@ export interface IMenuItem {
 export interface IMenuCategory {
   id: string
   name: string
+  imageURL?: string | null
   sortOrder: number
   items: IMenuItem[]
 }

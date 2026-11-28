@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import { LOCALES } from "@/constants/locales"
+import { publicProductImageURLSchema } from "@/schemas/api/publicProductImageURLSchema"
 
 const optionSchema = z.object({
   id: z.uuid(),
@@ -29,12 +30,14 @@ const itemFields = z.object({
   description: z.string().nullable(),
   priceMinor: z.number().int().nonnegative(),
   imageKey: z.string().nullable(),
+  imageURL: publicProductImageURLSchema.nullable().optional(),
   sortOrder: z.number().int().nonnegative(),
 })
 
 const categoryFields = z.object({
   id: z.uuid(),
   name: z.string().min(1),
+  imageURL: publicProductImageURLSchema.nullable().optional(),
   sortOrder: z.number().int().nonnegative(),
 })
 
@@ -48,7 +51,24 @@ const menuFields = z.object({
 
 export const menuItemSummarySchema = itemFields.extend({ categoryId: z.uuid() })
 export const menuItemSchema = menuItemSummarySchema.extend({ modifierGroups: z.array(groupSchema) })
-export const locationMenuOverviewSchema = menuFields.extend({ categories: z.array(categoryFields) })
+const imageFromOffspace = { imageUrl: publicProductImageURLSchema.nullable().optional() }
+
+export const offspaceMenuItemSummarySchema = menuItemSummarySchema
+  .omit({ imageURL: true })
+  .extend(imageFromOffspace)
+  .transform(({ imageUrl, ...item }) => ({ ...item, imageURL: imageUrl ?? null }))
+export const offspaceMenuItemSchema = menuItemSchema
+  .omit({ imageURL: true })
+  .extend(imageFromOffspace)
+  .transform(({ imageUrl, ...item }) => ({ ...item, imageURL: imageUrl ?? null }))
+const offspaceCategory = categoryFields
+  .omit({ imageURL: true })
+  .extend(imageFromOffspace)
+  .transform(({ imageUrl, ...category }) => ({ ...category, imageURL: imageUrl ?? null }))
+
+export const offspaceLocationMenuOverviewSchema = menuFields.extend({
+  categories: z.array(offspaceCategory),
+})
 export const locationMenuSchema = menuFields.extend({
   categories: z.array(
     categoryFields.extend({

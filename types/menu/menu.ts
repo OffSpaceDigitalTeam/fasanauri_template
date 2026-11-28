@@ -6,7 +6,7 @@ export type TCategoryCounts = Record<string, number>
 export interface ICategory {
   id: string
   name: string
-  imageURL: string
+  imageURL: string | null
 }
 export interface IProductSummary extends Omit<IMenuItemSummary, "priceMinor"> {
   priceTetri: number

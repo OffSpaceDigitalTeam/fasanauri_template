@@ -18,6 +18,8 @@ const CardImage = ({ imageURL, alt, sizes, eager = false }: IProps): ReactElemen
     <span className="media-zoom pointer-events-none absolute inset-0">
       <Image
         src={imageURL}
+        unoptimized={imageURL.startsWith("https://")}
+        referrerPolicy="no-referrer"
         alt={alt}
         fill
         sizes={sizes}

@@ -20,7 +20,7 @@ import { useCart } from "@/hooks/cart/useCart"
 const CartButton = (): ReactElement => {
   const t = useTranslations("Cart")
   const common = useTranslations("Common")
-  const count = useCart((state) => state.count)
+  const count = useCart((state) => state.lines.length)
   const cartOpen = useCart((state) => state.cartOpen)
   const setCartOpen = useCart((state) => state.setCartOpen)
 

@@ -6,7 +6,8 @@ import { backendRequest } from "@/api/server/backendRequest"
 import { getMockMenu } from "@/api/mock/catalog/getMockMenu"
 import { getMockPage } from "@/api/mock/catalog/getMockPage"
 import { MENU_ITEMS_PER_BATCH } from "@/constants/menu/pagination"
-import { menuItemPageSchema } from "@/schemas/api/menuItemPageSchema"
+import { offspaceMenuItemPageSchema } from "@/schemas/api/menuItemPageSchema"
+import type { menuItemPageSchema } from "@/schemas/api/menuItemPageSchema"
 import type { TLocale } from "@/types/locale"
 
 export const getLocationMenuItems = async (
@@ -24,7 +25,7 @@ export const getLocationMenuItems = async (
 
   return backendRequest(
     `/locations/${locationId}/menu/items?${query}`,
-    menuItemPageSchema.refine(
+    offspaceMenuItemPageSchema.refine(
       (page) =>
         page.locationId === locationId &&
         page.locale === locale &&
@@ -51,6 +52,7 @@ export const getLocationMenuItems = async (
           description,
           priceMinor,
           imageKey,
+          imageURL: null,
           sortOrder,
           categoryId: category.id,
         }))

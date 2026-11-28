@@ -1,6 +1,6 @@
 # Customer frontend API map
 
-Verified against the sibling OffSpace catalog controllers and services on 2026-11-25. The admin panel documents its authentication and catalog routes separately.
+Verified against the sibling OffSpace catalog controllers and services on 2026-11-28. Staff authentication and catalog management are described in [application security](security.md#staff-access) and [architecture](architecture.md#admin-workspace).
 
 ## Request path and configuration
 
@@ -31,7 +31,7 @@ Backend resource IDs are UUID strings. Readable keys in seed data are not API ID
 | Location menu   | `{ locationId, locationName, menuId, locale, defaultLocale, categories }`                                                             |
 | Category        | `{ id, name, sortOrder }`                                                                                                             |
 | Item page       | `{ locationId, menuId, locale, items, pagination }`                                                                                   |
-| Item summary    | `{ id, categoryId, name, description, priceMinor, imageKey, sortOrder }`                                                              |
+| Item summary    | `{ id, categoryId, name, description, priceMinor, imageKey, imageUrl, sortOrder }`                                                    |
 | Item detail     | Summary fields plus `modifierGroups`                                                                                                  |
 | Modifier group  | `{ id, name, minSelections, maxSelections, sortOrder, options }`                                                                      |
 | Modifier option | `{ id, name, priceDeltaTetri, sortOrder }`                                                                                            |
@@ -44,7 +44,9 @@ Menu locale is optional at the backend and defaults to the assigned location loc
 
 The published menu omits hidden categories and unavailable items/options and applies location availability overrides. Inactive or unassigned menus are unavailable. Do not add a client-side `available` assumption to omitted records.
 
-Prices and deltas are integer tetri; display GEL after dividing by 100. `imageKey` is a storage key or `null`, not a URL. No image resolution or upload contract exists. The frontend adds a placeholder `imageURL` until one is agreed. Category images and location galleries are also presentation placeholders, not fields promised by this API.
+Prices and deltas are integer tetri. Display GEL after dividing by 100. `imageKey` is the storage key. OffSpace sends `imageUrl` as a public HTTPS URL or `null` on product summaries, product details, and categories in the menu overview. The app exposes it as `imageURL`. A missing product image shows a crossed-image icon, and a missing category image shows the shared admin grid icon.
+
+Owners can save a product with a photo through multipart `POST /api/admin`. After saving the product, the server forwards the single `file` to `POST /v1/admin/restaurants/:restaurantId/menus/:menuId/items/:itemId/image` with the staff token. OffSpace attaches the resulting `imageKey` to the item. JPEG, PNG, and WebP are supported up to 5 MiB. OffSpace needs a public R2 bucket origin to return a display URL.
 
 ## Cart price check
 
@@ -84,13 +86,13 @@ This request does not reserve stock, quote delivery, create an order, or take pa
 | `403`  | Access denied. Customer routes never substitute a staff session.                              |
 | `503`  | Configuration, invalid server-read payload, timeout, or service failure. Show retry.          |
 
-Upstream `401`/`403` concern the website server token. Catalog handlers preserve upstream statuses and sanitize error bodies. Restaurant and price-check proxy responses redact exact credential echoes. Same-origin responses are `no-store`. Successful upstream catalog GET responses are cached server-side, with 60-second menu, 5-minute location, and 1-hour restaurant revalidation. Entries vary by URL and authorization headers. Local configuration, network, timeout, and invalid catalog payload errors return sanitized `503` responses.
+Upstream `401`/`403` concern the website server token. Catalog handlers preserve upstream statuses and sanitize error bodies. Restaurant and price-check proxy responses redact exact credential echoes. Same-origin responses are `no-store`. Successful upstream catalog GET responses are cached server-side, with 60-second menu, 5-minute location, and 1-hour restaurant revalidation. Entries vary by URL and authorization headers. Admin catalog writes also expire the storefront menu cache. Local configuration, network, timeout, and invalid catalog payload errors return sanitized `503` responses.
 
 ## Integration limits and handoff
 
-The backend's initial unpaid order routes are feature-gated until the full approval and payment flow is ready. Customer order submission remains disabled. Staff access and admin editing belong to the separate admin project.
+The backend's initial unpaid order routes are feature-gated until the full approval and payment flow is ready. Customer order submission remains disabled. Staff access and catalog editing live under `/admin`.
 
-Before enabling live ordering, agree guest/customer ownership and recovery, order and event contracts, delivery/payment providers, image resolution, and contact retention. Current order history and transitions are local development fixtures, disabled against a configured backend.
+Before enabling live ordering, agree guest/customer ownership and recovery, order and event contracts, delivery/payment providers, and contact retention. Current order history and transitions are local development fixtures, disabled against a configured backend.
 
 Verify the adapter against a running backend using all three locales, real UUIDs, unavailable locations/items, modifier constraints, numeric coordinate strings, SQL times, price changes, and token failures. Repository tests cover the local contracts; a live integration has not yet been verified.
 
@@ -106,4 +108,4 @@ Legal documents and supplemental About contacts, social links, facilities, and g
 
 Copy `.env.example` to an ignored `.env.local` and provide `OFFSPACE_BACKEND_API_URL=http://localhost:5000` plus the full issued token. Run the frontend with `npm run dev` on port 3000 alongside the backend on port 5000. Restart after changing environment values. Deploy with the Next.js server or serverless Route Handler runtime and configure both variables as server secrets. A static export or development rewrite alone cannot serve this integration. In deployment, localhost refers to the frontend host, so use the reachable backend base URL.
 
-The backend maintainer issues tokens with `npm run token:issue -- <restaurant-uuid> "2027-01-01T00:00:00Z" "local-development"`. Tokens require an active restaurant and must be unexpired and unrevoked. No tenant selector is sent. Admin remains a separate project and must forward Supabase staff access tokens instead of using this restaurant credential.
+The backend maintainer issues tokens with `npm run token:issue -- <restaurant-uuid> "2027-01-01T00:00:00Z" "local-development"`. Tokens require an active restaurant and must be unexpired and unrevoked. The staff admin forwards Supabase staff access tokens for protected operations.

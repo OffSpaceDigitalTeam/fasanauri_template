@@ -4,7 +4,7 @@ import { z } from "zod"
 import { ApiError } from "@/api/apiError"
 import { backendRequest } from "@/api/server/backendRequest"
 import { getMockMenu } from "@/api/mock/catalog/getMockMenu"
-import { menuItemSchema } from "@/schemas/api/locationMenuSchema"
+import { offspaceMenuItemSchema } from "@/schemas/api/locationMenuSchema"
 import type { IMenuItem, IMenuItemSummary } from "@/types/api/catalog"
 import type { TLocale } from "@/types/locale"
 
@@ -18,7 +18,7 @@ export const getLocationMenuItem = async (
 
   return backendRequest(
     `/locations/${locationId}/menu/items/${itemId}?locale=${locale}`,
-    menuItemSchema.refine((item) => item.id === itemId),
+    offspaceMenuItemSchema.refine((item) => item.id === itemId),
     () => {
       const menu = getMockMenu(locationId, locale)
 
@@ -26,7 +26,7 @@ export const getLocationMenuItem = async (
         const item = category.items.find(({ id }) => id === itemId)
 
         if (item) {
-          return { ...item, categoryId: category.id }
+          return { ...item, categoryId: category.id, imageURL: null }
         }
       }
 

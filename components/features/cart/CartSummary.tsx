@@ -9,7 +9,7 @@ import { formatPrice } from "@/lib/formatPrice"
 const CartSummary = (): ReactElement => {
   const locale = useLocale()
   const t = useTranslations("Cart")
-  const count = useCart((state) => state.count)
+  const count = useCart((state) => state.lines.length)
   const totalMinor = useCart((state) => state.totalMinor)
 
   return (

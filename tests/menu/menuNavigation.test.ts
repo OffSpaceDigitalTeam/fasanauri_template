@@ -3,8 +3,8 @@ import { test } from "node:test"
 import { NextRequest } from "next/server"
 import { LOCALES } from "@/constants"
 import proxy from "@/proxy"
-test("locale routing preserves catalog identifiers and does not invent a fixed location", () => {
-  const response = proxy(
+test("locale routing preserves catalog identifiers and does not invent a fixed location", async () => {
+  const response = await proxy(
     new NextRequest("https://menu.example/?place=location-id&category=category-id", {
       headers: { "accept-language": "en" },
     })
@@ -15,7 +15,7 @@ test("locale routing preserves catalog identifiers and does not invent a fixed l
   assert.equal(url.searchParams.get("place"), "location-id")
 
   for (const locale of LOCALES) {
-    const localized = proxy(new NextRequest(`https://menu.example/${locale}`))
+    const localized = await proxy(new NextRequest(`https://menu.example/${locale}`))
     assert.equal(localized.headers.get("location"), null)
   }
 })

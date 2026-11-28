@@ -1,4 +1,3 @@
-import placeholderFood from "@/assets/images/placeholder_food.webp"
 import { ApiError } from "@/api/apiError"
 import { getMenuProduct } from "@/api/adapters/getMenuProduct"
 import type { ILocationMenuOverview } from "@/types/api/catalog"
@@ -6,7 +5,6 @@ import type { menuItemPageSchema } from "@/schemas/api/menuItemPageSchema"
 import type { z } from "zod"
 import type { IInitialMenuData } from "@/types/menu/menu"
 
-// image keys are storage references. use the placeholder until the backend supplies an image resolution contract.
 export const getMenuData = (
   menu: ILocationMenuOverview,
   page: z.infer<typeof menuItemPageSchema>
@@ -19,10 +17,10 @@ export const getMenuData = (
   }
 
   return {
-    categories: menu.categories.map(({ id, name }) => ({
+    categories: menu.categories.map(({ id, name, imageURL }) => ({
       id,
       name,
-      imageURL: placeholderFood.src,
+      imageURL: imageURL ?? null,
     })),
     menuId: menu.menuId,
     pagination: page.pagination,

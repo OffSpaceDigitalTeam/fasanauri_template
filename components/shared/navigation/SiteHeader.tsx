@@ -9,9 +9,8 @@ import { Suspense } from "react"
 
 import CartButton from "@/components/features/cart/CartButton"
 import PlaceSwitcher from "@/components/features/places/selection/PlaceSwitcher"
-import LanguageSwitcher from "@/components/shared/navigation/LanguageSwitcher"
+import HeaderControls from "@/components/shared/navigation/HeaderControls"
 import MenuLink from "@/components/shared/navigation/MenuLink"
-import ThemeSwitcher from "@/components/shared/theme/ThemeSwitcher"
 import { Skeleton } from "@/components/ui/skeleton"
 
 const BRAND_CLASS_NAME =
@@ -58,13 +57,7 @@ const SiteHeader = (): ReactElement => {
             </Suspense>
           )}
         </div>
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <ThemeSwitcher />
-          <Suspense fallback={<Skeleton className="size-10" />}>
-            <LanguageSwitcher />
-          </Suspense>
-          {catalog && <CartButton />}
-        </div>
+        <HeaderControls>{catalog && <CartButton />}</HeaderControls>
       </div>
     </header>
   )

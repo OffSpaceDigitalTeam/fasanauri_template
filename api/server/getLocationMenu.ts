@@ -5,7 +5,7 @@ import { z } from "zod"
 import { backendRequest } from "@/api/server/backendRequest"
 import { ApiError } from "@/api/apiError"
 import { getMockMenu } from "@/api/mock/catalog/getMockMenu"
-import { locationMenuOverviewSchema } from "@/schemas/api/locationMenuSchema"
+import { offspaceLocationMenuOverviewSchema } from "@/schemas/api/locationMenuSchema"
 import type { ILocationMenuOverview } from "@/types/api/catalog"
 import type { TLocale } from "@/types/locale"
 
@@ -18,13 +18,18 @@ export const getLocationMenu = async (
 
   const menu = await backendRequest(
     `/locations/${locationId}/menu${query}`,
-    locationMenuOverviewSchema,
+    offspaceLocationMenuOverviewSchema,
     () => {
       const menu = getMockMenu(locationId, locale)
 
       return {
         ...menu,
-        categories: menu.categories.map(({ id, name, sortOrder }) => ({ id, name, sortOrder })),
+        categories: menu.categories.map(({ id, name, sortOrder }) => ({
+          id,
+          name,
+          sortOrder,
+          imageURL: null,
+        })),
       }
     }
   )

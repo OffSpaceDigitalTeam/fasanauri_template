@@ -1,9 +1,9 @@
 "use client"
 
-import Image from "next/image"
 import { X } from "lucide-react"
 import { useFormatter, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
+import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import { useCart } from "@/hooks/cart/useCart"
 import type { TProductOrderChange } from "@/types/cart"
 import type { IProduct } from "@/types/menu/menu"
@@ -53,13 +53,12 @@ const CartAddedToast = ({ product, change, onClose, onOpen }: IProps): ReactElem
         aria-haspopup="dialog"
         className="flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg p-3 pr-14 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"
       >
-        <Image
-          src={product.imageURL}
-          alt=""
-          width={56}
-          height={56}
-          className="size-14 shrink-0 rounded-md object-cover"
-        />
+        <span className="relative size-14 shrink-0 overflow-hidden rounded-md">
+          <ProductPhoto
+            imageURL={product.imageURL}
+            sizes="56px"
+          />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold">
             {t(removed ? "removed" : updated ? "updated" : "added")}

@@ -50,6 +50,15 @@ body:has([data-slot="pending-order-notice"]) [data-sonner-toaster][data-y-positi
   }
 }
 
+@keyframes catalog-toast-time-left {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 .order-sheet[data-starting-style],
 .order-sheet[data-ending-style],
 .notice-side-sheet[data-side="right"][data-starting-style],
@@ -67,7 +76,8 @@ body:has([data-slot="pending-order-notice"]) [data-sonner-toaster][data-y-positi
 /* matches the sheet width and preserves the original notification gutter. */
 
 @media (min-width: 640px) {
-  body:has([data-slot="sheet-content"][data-side="right"][data-open]) [data-sonner-toaster] {
+  body:has([data-slot="sheet-content"][data-side="right"][data-open])
+    :is([data-sonner-toaster], [data-catalog-toast-viewport]) {
     right: calc(28rem + 32px);
     width: min(356px, calc(100vw - 28rem - 48px));
   }

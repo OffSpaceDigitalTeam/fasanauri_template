@@ -12,11 +12,13 @@ The five sample locations share a menu. Location overrides remove unavailable it
 
 Set `OFFSPACE_BACKEND_API_URL` to the backend URL without `/v1` and `OFFSPACE_BACKEND_RESTAURANT_TOKEN` to its restaurant-scoped token. Both are server-only; see `.env.example`. `api/server/backendRequest.ts` then uses the actual backend for restaurant, locations, localized menu, and food price checks. Missing partial configuration or a failing backend never falls back to fixtures.
 
-The implementation follows [the supplied customer API contracts](FrontendApiMap.md). It has not been verified against a running external backend or real tokens. Confirm exact response shapes and status handling during integration.
+Production HTTP checks verified public catalog reads with the configured local OffSpace backend in all three languages. Staff sign-in and catalog changes were verified against isolated services. See [the customer API contracts](FrontendApiMap.md) and [application verification](../DOCUMENTATION.md#verification).
 
 ## Media and public content
 
-The API currently supplies `imageKey`, not a public image URL or image-resolution route. The adapter preserves that key and uses the shared food placeholder. Location gallery imagery remains a local placeholder because no gallery API is specified. UI image fields use `imageURL`.
+OffSpace supplies a public HTTPS `imageUrl` for products and categories when the R2 bucket is configured for public access. The app exposes it as `imageURL`. Products without a public URL show a crossed-image icon. Categories without a public URL share the admin grid icon. Owners can upload photos from either editor when OffSpace has R2 credentials for the restaurant's bucket. Category photos require OffSpace's `0012_category_images` migration and its category photo API. Location galleries use placeholders.
+
+The OffSpace runtime reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY`. The account ID must be 32 hexadecimal characters. Locally, `npm run api:start` loads the backend project's `.env` at startup. Docker Compose uses `docker/.env`. Missing settings or a malformed account ID produce `imageStorageUnconfigured` in the admin response's `imageUploadFailure.code`. The toast shows a short retry message.
 
 Pickup addresses contain sample street names with masked building numbers. Coordinates and hours are samples, and address links open maps using the returned sample coordinates. Opening status uses each returned time zone and hours, including multiple intervals and overnight schedules.
 
@@ -32,4 +34,4 @@ Current cart selections persist locally; invalid data resets. The browser estima
 
 ## Still unavailable
 
-The backend's initial unpaid order routes are gated pending completion of customer approval and payment. Live order submission stays disabled. Guest ownership and recovery, courier booking and tracking, image resolution, and background notifications remain open integration work. Admin catalog operations belong to the separate admin project.
+The backend's initial unpaid order routes are gated pending completion of customer approval and payment. Live order submission stays disabled. Guest ownership and recovery, courier booking and tracking, and background notifications remain open integration work. The admin workspace reads and writes the configured OffSpace catalog using the verified staff session. Admin Orders reports the current ordering-data status.
