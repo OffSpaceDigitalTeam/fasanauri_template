@@ -22,6 +22,8 @@ export const previewCatalogItem = (
       return { ...item, visible: command.visible }
     case "itemModifierGroups":
       return { ...item, groupIds: command.groupIds }
+    case "detachItemModification":
+      return { ...item, groupIds: item.groupIds.filter((id) => id !== command.groupId) }
     default:
       return item
   }

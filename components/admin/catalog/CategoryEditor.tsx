@@ -23,6 +23,7 @@ import { LOCALES } from "@/constants"
 import { useCompany } from "@/hooks/admin/useCompany"
 import { useCatalogImageDraft } from "@/hooks/admin/useCatalogImageDraft"
 import { getAdminMessageKey } from "@/lib/admin/getAdminMessageKey"
+import { supportsCategoryImages } from "@/lib/admin/products/supportsCategoryImages"
 
 type TCategoryInput = { translations: TLabelTranslations }
 
@@ -55,7 +56,8 @@ const CategoryEditor = ({
   const locale = useLocale()
   const formId = useId()
   const [language, setLanguage] = useState<TLocale>(locale)
-  const { getError, pendingMutation } = useCompany()
+  const { catalogs, getError, pendingMutation } = useCompany()
+  const categoryImagesAvailable = supportsCategoryImages(catalogs[menuId]?.categories ?? [])
   const photo = useCatalogImageDraft(
     initialImage,
     Boolean(category?.imageKey && draft?.imageKey === null)
@@ -94,7 +96,10 @@ const CategoryEditor = ({
         imageKey: photo.removed ? null : category?.imageKey,
         imageURL: photo.removed ? null : (category?.imageURL ?? null),
       },
-      { image: photo.file, removeImage: photo.removed }
+      {
+        image: categoryImagesAvailable ? photo.file : undefined,
+        removeImage: categoryImagesAvailable && photo.removed,
+      }
     )
 
     if (!success) {
@@ -155,14 +160,16 @@ const CategoryEditor = ({
         aria-busy={saving}
         className="space-y-5 p-5 pb-7 transition-opacity aria-busy:opacity-80 motion-reduce:transition-none"
       >
-        <CatalogImageField
-          kind="category"
-          hasImage={Boolean(category?.imageKey) && !photo.removed}
-          imageURL={photo.removed ? null : (category?.imageURL ?? null)}
-          name={category?.name}
-          photo={photo}
-          disabled={pending}
-        />
+        {categoryImagesAvailable && (
+          <CatalogImageField
+            kind="category"
+            hasImage={Boolean(category?.imageKey) && !photo.removed}
+            imageURL={photo.removed ? null : (category?.imageURL ?? null)}
+            name={category?.name}
+            photo={photo}
+            disabled={pending}
+          />
+        )}
         <FormLanguageSelect
           language={language}
           onLanguageChange={setLanguage}

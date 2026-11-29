@@ -22,3 +22,9 @@ test("all locales format tetri as GEL with two decimal places", () => {
     assert.match(formatPrice(2499, locale), /\u20be/)
   }
 })
+
+test("Georgian prices use a decimal comma and group amounts above four digits", () => {
+  assert.equal(formatPrice(1234, "ka"), "12,34 \u20be")
+  assert.equal(formatPrice(123_450, "ka"), "1234,50 \u20be")
+  assert.equal(formatPrice(1_234_560, "ka"), "12\u00a0345,60 \u20be")
+})

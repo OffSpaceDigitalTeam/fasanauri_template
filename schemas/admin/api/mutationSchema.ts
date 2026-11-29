@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { MAX_PRODUCT_MODIFICATIONS } from "@/constants/admin/catalogPagination"
 import {
   itemWriteSchema,
   categoryWriteSchema,
@@ -44,30 +45,40 @@ export const mutationSchema = z.discriminatedUnion("operation", [
     itemId: z.uuid(),
     groupIds: z
       .array(z.uuid())
-      .max(100)
+      .max(MAX_PRODUCT_MODIFICATIONS)
       .refine((ids) => new Set(ids).size === ids.length),
+  }),
+  z.strictObject({
+    ...scope,
+    operation: z.literal("detachItemModification"),
+    itemId: z.uuid(),
+    groupId: z.uuid(),
   }),
   z.strictObject({ ...scope, operation: z.literal("createCategory"), data: categoryWriteSchema }),
   z.strictObject({
     ...scope,
     operation: z.literal("createModifierGroup"),
+    itemId: z.uuid().optional(),
     data: modifierGroupWriteSchema,
   }),
   z.strictObject({
     ...scope,
     operation: z.literal("updateModifierGroup"),
+    itemId: z.uuid().optional(),
     groupId: z.uuid(),
     data: modifierGroupWriteSchema,
   }),
   z.strictObject({
     ...scope,
     operation: z.literal("createModifierOption"),
+    itemId: z.uuid().optional(),
     groupId: z.uuid(),
     data: modifierOptionWriteSchema,
   }),
   z.strictObject({
     ...scope,
     operation: z.literal("updateModifierOption"),
+    itemId: z.uuid().optional(),
     groupId: z.uuid(),
     optionId: z.uuid(),
     data: modifierOptionWriteSchema,

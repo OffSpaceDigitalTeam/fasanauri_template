@@ -44,7 +44,7 @@ const ProductDialog = ({
     product,
     active,
     editing,
-    startEmpty: returnOptionIds !== undefined,
+    startNewSelection: returnOptionIds !== undefined,
     detailsPending,
     initialOptionIds,
     onAdded,
@@ -61,10 +61,12 @@ const ProductDialog = ({
   } = order
 
   const description = product.description?.trim()
+  const modifications = product.modifierGroups.filter(
+    ({ maxSelections, options }) => maxSelections > 0 && options.length > 0
+  )
+
   const canCustomizeAnother =
-    cartOptionIds !== undefined &&
-    !detailsPending &&
-    product.modifierGroups.some((group) => group.maxSelections > 0 && group.options.length > 0)
+    cartOptionIds !== undefined && !detailsPending && modifications.length > 0
 
   const changeDraft = (): void =>
     updateProductDialogURL(product.id, returnOptionIds ?? [], product.locationId, {
@@ -102,14 +104,22 @@ const ProductDialog = ({
             {detailsPending ? (
               <ProductOptionsSkeleton />
             ) : (
-              product.modifierGroups.map((group) => (
-                <ProductModifierGroup
-                  key={group.id}
-                  group={group}
-                  selected={optionIds}
-                  onChange={changeOptions}
-                />
-              ))
+              modifications.length > 0 && (
+                <section
+                  aria-label={t("modifications")}
+                  className="space-y-4"
+                >
+                  <h3 className="text-base font-semibold">{t("modifications")}</h3>
+                  {modifications.map((group) => (
+                    <ProductModifierGroup
+                      key={group.id}
+                      group={group}
+                      selected={optionIds}
+                      onChange={changeOptions}
+                    />
+                  ))}
+                </section>
+              )
             )}
             {lineLimitReached && (
               <p

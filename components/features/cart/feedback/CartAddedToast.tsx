@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import ProductPhoto from "@/components/shared/media/ProductPhoto"
 import { useCart } from "@/hooks/cart/useCart"
+import { updateProductDialogURL } from "@/lib/menu/updateProductDialogURL"
 import type { TProductOrderChange } from "@/types/cart"
 import type { IProduct } from "@/types/menu/menu"
 import type { ReactElement } from "react"
@@ -13,10 +14,10 @@ interface IProps {
   product: IProduct
   change: TProductOrderChange
   onClose: () => void
-  onOpen?: () => void
+  modifierOptionIds?: string[]
 }
 
-const CartAddedToast = ({ product, change, onClose, onOpen }: IProps): ReactElement => {
+const CartAddedToast = ({ product, change, onClose, modifierOptionIds }: IProps): ReactElement => {
   const t = useTranslations("Cart")
   const format = useFormatter()
   const common = useTranslations("Common")
@@ -32,11 +33,11 @@ const CartAddedToast = ({ product, change, onClose, onOpen }: IProps): ReactElem
 
   const optionsChange = updated && change.optionsChanged ? t("optionsUpdated") : null
 
-  const openCart = (): void => {
+  const handleAction = (): void => {
     onClose()
 
-    if (onOpen) {
-      onOpen()
+    if (removed) {
+      updateProductDialogURL(product.id, modifierOptionIds, product.locationId)
 
       return
     }
@@ -48,7 +49,7 @@ const CartAddedToast = ({ product, change, onClose, onOpen }: IProps): ReactElem
     <div className="notification-slide-in relative w-[min(356px,calc(100vw-2rem))] max-w-full rounded-lg border bg-popover text-popover-foreground shadow-lg">
       <button
         type="button"
-        onClick={openCart}
+        onClick={handleAction}
         aria-label={removed ? t("viewProduct", { title: product.name }) : t("viewCart")}
         aria-haspopup="dialog"
         className="flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg p-3 pr-14 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"

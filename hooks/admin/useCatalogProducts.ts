@@ -82,7 +82,7 @@ export const useCatalogProducts = ({
   const previewLocations =
     command?.operation === "availability"
       ? applyAvailabilityOverride(locations, command)
-      : command && "itemId" in command && menuAvailability !== undefined
+      : command && "itemId" in command && command.itemId && menuAvailability !== undefined
         ? applyAvailabilityOverride(locations, {
             locationIds: locations.map(({ id }) => id),
             itemId: command.itemId,

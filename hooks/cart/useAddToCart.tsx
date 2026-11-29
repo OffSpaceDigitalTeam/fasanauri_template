@@ -25,6 +25,7 @@ export const useAddToCart = (): IReturn => {
         <CartAddedToast
           product={selection.product}
           change={change}
+          modifierOptionIds={originalOptionIds ?? selection.modifierOptionIds}
           onClose={() => toast.dismiss(id)}
         />
       ),

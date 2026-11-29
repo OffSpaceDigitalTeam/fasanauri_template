@@ -61,6 +61,28 @@ export const checkCategoryImages = async (origin, cookie, fixture) => {
   )
   assert.equal(fixture.state.writes, writes)
 
+  fixture.state.categoryImagesSupported = false
+
+  try {
+    const unsupported = await post(create, file)
+    assert.equal(unsupported.status, 422)
+    assert.equal((await unsupported.json()).code, "categoryImageUnsupported")
+    assert.equal(fixture.state.writes, writes)
+
+    const basic = await post({
+      ...create,
+      data: {
+        ...data,
+        translations: { ...data.translations, en: "Category without photo support" },
+      },
+    })
+
+    assert.equal(basic.status, 200)
+    assert.ok((await basic.json()).menu.categories.every(({ imageKey }) => imageKey === undefined))
+  } finally {
+    fixture.state.categoryImagesSupported = true
+  }
+
   fixture.state.imageWriteFailed = true
 
   try {

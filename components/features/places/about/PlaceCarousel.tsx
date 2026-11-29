@@ -46,7 +46,7 @@ const PlaceCarousel = ({ place, images }: IProps): ReactElement => {
 
   return (
     <Carousel
-      opts={{ loop: true }}
+      opts={{ loop: true, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
       setApi={setApi}
       aria-label={t("gallery")}
       className="w-full"

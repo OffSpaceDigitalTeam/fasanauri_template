@@ -48,6 +48,7 @@ const ProductModifierGroup = ({ group, selected, onChange }: IProps): ReactEleme
         id={descriptionId}
         className="text-xs text-muted-foreground"
       >
+        {t(group.minSelections > 0 ? "modificationRequired" : "modificationOptional")} ·{" "}
         {group.minSelections === maximum
           ? t("chooseExactly", { count: maximum })
           : group.minSelections === 0

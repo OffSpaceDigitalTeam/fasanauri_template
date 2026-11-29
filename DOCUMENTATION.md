@@ -12,19 +12,19 @@ For local setup and the four server environment variables, see the [README](READ
 
 ## Storefront
 
-The menu loads 20 items initially. Load more displays 20 item skeletons during the fetch. Category grids added by later pages start from the current document scroll position. The active category control stays inert, and the compact category picker fades clipped labels. Responsive grids render before measurements enable virtualization.
+The menu loads 20 items initially. Load more displays 20 item skeletons during the fetch. Category grids added by later pages start from the current document scroll position. The active category control stays inert, and the compact category picker fades clipped labels. Responsive grids render before measurements enable virtualization. Storefront and staff searches keep spaces while typing and store the trimmed query in the URL. Pending storefront searches apply after an open product dialog closes.
 
-About shows breadcrumbs on the gallery image, alongside faster tooltips and matching hover effects for facility and social icons. Terms and Privacy show left-aligned breadcrumbs and more space between each title and contents list.
+About shows breadcrumbs on the gallery image, alongside faster tooltips and matching hover effects for facility and social icons. Gallery arrow keys switch slides immediately when reduced motion is enabled. Terms and Privacy show left-aligned breadcrumbs and more space between each title and contents list. The footer logo returns to the menu in the current language and location.
 
-Required modifier groups start with their first catalog options up to the minimum selection count. Valid saved combinations take precedence, optional groups remain empty, and controls preserve selection limits.
+Product modifications cover choices such as portions, serving formats, extras, and ingredients. New selections start with the first available choices up to each required minimum. Optional extras start unchecked, and editing keeps the saved choices.
 
-Menu cards, product details, and cart lines display public product photos from OffSpace when available. Products without a public URL show a crossed-image icon.
+Menu cards, product details, and cart lines display public product photos from OffSpace when available. Products without a public URL show a crossed-image icon. Georgian GEL amounts use a decimal comma and group amounts of five or more whole digits with spaces in both server and browser renders.
 
-Configurable items appear on separate cart lines for each option set, with an independent quantity on each line. Matching additions combine. Start a new selection opens a draft with every option cleared and a quantity of one. Back to current item returns to the saved line. The order badge and summary count selections. Cart, checkout, and order history show selected options below the item name. Checkout matches price-check responses to each exact option set.
+Configurable items appear on separate cart lines for each option set, with an independent quantity on each line. Matching additions combine. Start a new selection opens a draft with catalog defaults and a quantity of one. Back to current item returns to the saved line. The order badge and summary count selections. Cart, checkout, and order history show selected options below the item name. A removal toast can reopen the deleted selection to add it again. Checkout matches price-check responses to each exact option set and rejects responses with missing or empty item and choice names.
 
 View order history stays at the bottom of the orders drawer while active orders scroll. It appears when there is at least one delivered or declined order.
 
-Product dialogs show available item information and quantity controls immediately. An early Add or Update click applies once the detail read confirms the price and that the item has no modifiers. The order confirmation displays the submitted quantity. Choosing another item from the order sidebar replaces the open dialog. Backdrop clicks and Escape dismiss the newest overlay first. The shared backdrop fades in, covers the header while a sidebar is open, and is removed when the final overlay closes. Catalog skeletons appear at low opacity, brighten, and pulse gently.
+Product dialogs show available item information and quantity controls immediately. An early Add or Update click applies once the detail read confirms the price and that the item has no selectable modifiers. The order confirmation displays the submitted quantity. Choosing another item from the order sidebar replaces the open dialog. Backdrop clicks and Escape dismiss the newest overlay first. The shared backdrop fades in, covers the header while a sidebar is open, and is removed when the final overlay closes. Catalog skeletons appear at low opacity, brighten, and pulse gently.
 
 ## Staff admin
 
@@ -37,15 +37,17 @@ Product dialogs show available item information and quantity controls immediatel
 
 The OffSpace TypeScript client resolves the authoritative restaurant ID and checks staff membership on the server. The branch selection supplies the assigned menu and shows location-specific availability in the catalog. Owners can create and edit products, categories, modifier groups, and options, change product visibility, and manage item modifier assignments. Owners and staff can use Available to update every location serving the item's menu.
 
-The sign-in route and protected session check share a skeleton sized to the sign-in form. The product dialog shows the price and availability badge directly below the photo. The GEL input uses a ₾ suffix, suppresses browser history suggestions, and shows errors after blur. The three-column category grid scrolls with the editor and uses the catalog's search field with a leading icon. Opening Manage option groups scrolls the dialog to the end of the expanded section.
+The sign-in route and protected session check share a skeleton sized to the sign-in form. The product dialog shows the price and availability badge directly below the photo. The GEL input uses a ₾ suffix, suppresses browser history suggestions, and keeps validation errors visible when the field receives focus. The three-column category grid scrolls with the editor and uses the catalog's search field with a leading icon.
 
 Availability changes and existing product saves appear immediately. Repeated changes to the same item replace waiting changes while the issued write finishes. The product editor keeps new drafts during a save. Product and category updates and new records with a photo share a bottom-right toast that names the record, shows a spinner while saving, and reports the result.
 
 Owners can choose or drop a JPEG, PNG, or WebP photo up to 5 MiB and open its fullscreen preview. The app detects the format from the file bytes and sends the corresponding MIME type. When a product or category saves and its photo upload fails, the editor keeps the selected photo for retry. A compact, dismissible toast names the saved record and counts down from 20 seconds. On desktop, it shifts beside the open language drawer.
 
-The same controls upload, replace, and clear category photos. The admin list and storefront carousel show the same saved image across locales and share a grid icon for categories without photos.
+The category editor offers photo controls when OffSpace supplies category image metadata. The admin list and storefront carousel share a grid icon for categories without photos.
 
 The admin header links back to the storefront in the current language and location. Categories collapse after selection on narrow screens and stay visible beside the products on desktop. The menu displays three cards per row from 1024 pixels and four from 1536 pixels. Loading cards use the same column widths. Categories and products share edit buttons. Theme changes crossfade the full page where the browser supports view transitions. The dialogs, category and option-group panels, and theme changes respect reduced motion.
+
+Owners create and edit modifications inside each product dialog. For a portion or serving, add the choices and set the minimum and maximum to one. For an included ingredient such as peppers, put With peppers first and No peppers second. Both can have zero extra cost. Set the minimum to zero for optional extras. Owners can detach legacy shared modifications from a product.
 
 Reloading the catalog picks up branch reassignments and refreshes open modifier options before editing resumes after an unconfirmed save. Admin catalog writes expire the server's storefront menu cache, so the next menu read can fetch the updated data. See [current data and integration limits](docs/placeholderData.md) for ordering, payment, delivery, and media support.
 
@@ -55,13 +57,13 @@ Supabase verifies the staff identity. OffSpace checks active membership for the 
 
 ## Verification
 
-Verified 2026-11-28T23:44:54+04:00, Asia/Tbilisi. Formatting, lint, type checks, 201 unit tests, and the production build passed. The test runner used a process-local workaround for a Windows user-information error.
+Verified 2026-11-29T04:41:26+04:00, Asia/Tbilisi. Type checks, 205 unit tests, and the production build passed. Repository-wide formatting and lint checks report pre-existing issues in `.catalog-toast-browser-check.mjs`. Lint passed when excluding that script. The test runner used a process-local workaround for a Windows user-information error.
 
-Production HTTP checks against isolated Supabase and OffSpace services covered staff sign-in, refresh, sign-out, access recovery, restaurant scope, and cart visibility in Georgian, English, and Russian. Catalog checks covered availability at two locations, recovery after a partial write, nullable image URLs, image upload and retry, and storefront cache expiry. Cloudflare R2 accepted a read-only request to the configured restaurant bucket after the local OffSpace restart.
+Production HTTP checks against isolated Supabase and OffSpace services covered staff access, catalog scope, attachment recovery, and shared modification protection. Category editing passed with and without category image metadata. Image uploads, retry, availability at two locations, and storefront cache expiry also passed.
 
-OffSpace's 49 API tests passed. The configured database has the category image migration, and live menu reads returned the new category image field in all three locales. Category image writes were verified against isolated services.
+Headless Chrome verified per-product modifications at 390 and 1440 pixels in Georgian, English, and Russian. Checks covered product scope, creating a modification, default ingredients, unchecked extras, and changing choices by keyboard.
 
-Headless Chrome verified the product modal at 390 and 1440 pixels in all three locales. Checks covered the price and availability row, autocomplete settings, the upload hint, category search, keyboard selection, and scrolling through the full category grid. Opening Manage option groups scrolled to the end of the section. Delayed fixture responses verified that rapid availability reversals and repeat saves persist the latest value. The compact save toast updated in place on success and showed save conflicts and the short photo upload message in red.
+Production Chrome checks at those widths covered keyboard use of the footer, cart removal notifications, both search fields, product dialog history, and focused admin price errors. Cold storefront loads completed in all three languages without hydration warnings.
 
 Other browser checks covered the sign-in skeleton, the storefront link, synchronized theme changes, photo drop and fullscreen preview, and the 20-second upload toast. Storefront checks in all three locales kept two option sets in separate cart rows and counted two selections. The admin product grid and loading cards showed three columns at 1192 pixels in all three locales. Checks covered widths from 390 to 1920 pixels and opening the third card with the keyboard.
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { fixtureId } from "./fixtures.mjs"
 import { checkModifierOptions } from "./checkModifierOptions.mjs"
+import { checkProductModifications } from "./checkProductModifications.mjs"
 
 export const checkCatalog = async (origin, cookie, fixture) => {
   const { menuId, itemId, categoryId, locationId, groupId } = fixture.ids
@@ -206,6 +207,7 @@ export const checkCatalog = async (origin, cookie, fixture) => {
   fixture.state.invalidResponse = false
   assert.equal(fixture.state.modifierOptionReads, 0)
   await checkModifierOptions(request, mutate, fixture)
+  await checkProductModifications(request, mutate, fixture)
   console.log(
     "Catalog CRUD, visibility, location availability, refresh persistence, CSRF, validation and scope checks passed against isolated fixtures."
   )

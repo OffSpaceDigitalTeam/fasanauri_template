@@ -135,6 +135,11 @@ export const catalogResponseSchema = z.object({
   locations: z.array(locationSchema),
   pagination: itemPaginationSchema,
   imageUploadFailure: imageUploadFailureSchema.optional(),
+  createdModificationId: uuid.optional(),
+})
+export const itemModificationDetailsSchema = z.object({
+  shared: z.boolean(),
+  options: z.array(modifierOptionSchema),
 })
 export const modifierMutationResponseSchema = z.object({
   menuId: uuid,

@@ -37,6 +37,8 @@ export const startFixtures = async () => {
     writes: 0,
     lastBody: null,
     invalidResponse: false,
+    categoryImagesSupported: true,
+    rejectModifierAttachment: false,
     modifierOptionReads: 0,
     optionWriteUnconfirmed: false,
     publicItemReads: 0,
@@ -247,7 +249,7 @@ export const startFixtures = async () => {
         state.modifierOptionReads++
       }
 
-      const data = getCatalogFixtureResponse(url, catalog, state.invalidResponse)
+      const data = getCatalogFixtureResponse(url, catalog, state)
       json(data ?? {}, data ? 200 : 404)
 
       return
@@ -326,6 +328,13 @@ export const startFixtures = async () => {
       if (group) {
         const optionsPath = `${groupPath}/${group.id}/options`
 
+        if (url.pathname === `${groupPath}/${group.id}` && req.method === "DELETE") {
+          menu.modifierGroups = menu.modifierGroups.filter(({ id }) => id !== group.id)
+          json({ id: group.id })
+
+          return
+        }
+
         if (url.pathname === `${groupPath}/${group.id}` && req.method === "PUT") {
           Object.assign(group, body)
           json({ id: group.id })
@@ -359,13 +368,19 @@ export const startFixtures = async () => {
         }
       }
 
-      if (url.pathname === `${base}/menus/${menuId}/items/${itemId}/modifier-groups`) {
-        const item = menu.categories
-          .flatMap((category) => category.items)
-          .find((entry) => entry.id === itemId)
+      const attachmentItem = menu.categories
+        .flatMap((category) => category.items)
+        .find(({ id }) => url.pathname === `${menuPath}items/${id}/modifier-groups`)
 
-        item.groupIds = body.groupIds
-        json({ itemId, groupIds: item.groupIds })
+      if (attachmentItem && req.method === "PUT") {
+        if (state.rejectModifierAttachment) {
+          json({}, 409)
+
+          return
+        }
+
+        attachmentItem.groupIds = body.groupIds
+        json({ itemId: attachmentItem.id, groupIds: attachmentItem.groupIds })
 
         return
       }

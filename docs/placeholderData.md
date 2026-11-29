@@ -16,7 +16,7 @@ Production HTTP checks verified public catalog reads with the configured local O
 
 ## Media and public content
 
-OffSpace supplies a public HTTPS `imageUrl` for products and categories when the R2 bucket is configured for public access. The app exposes it as `imageURL`. Products without a public URL show a crossed-image icon. Categories without a public URL share the admin grid icon. Owners can upload photos from either editor when OffSpace has R2 credentials for the restaurant's bucket. Category photos require OffSpace's `0012_category_images` migration and its category photo API. Location galleries use placeholders.
+OffSpace can supply a public HTTPS `imageUrl` when the R2 bucket is configured for public access. The app exposes it as `imageURL`. Products without a public URL show a crossed-image icon. Categories without a public URL share the admin grid icon. The category editor offers photo uploads and removal only when the menu response includes category image metadata. It can still create and edit categories with older OffSpace responses. Location galleries use placeholders.
 
 The OffSpace runtime reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY`. The account ID must be 32 hexadecimal characters. Locally, `npm run api:start` loads the backend project's `.env` at startup. Docker Compose uses `docker/.env`. Missing settings or a malformed account ID produce `imageStorageUnconfigured` in the admin response's `imageUploadFailure.code`. The toast shows a short retry message.
 

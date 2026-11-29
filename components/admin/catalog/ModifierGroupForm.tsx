@@ -67,6 +67,10 @@ const ModifierGroupForm = ({ group, pending, onSave, onCancel }: IProps): ReactE
     }
   }
 
+  const selectionFields: Array<"minSelections" | "maxSelections"> = group
+    ? ["minSelections", "maxSelections"]
+    : ["maxSelections"]
+
   return (
     <form
       onSubmit={handleSubmit(onSave, revealError)}
@@ -84,7 +88,7 @@ const ModifierGroupForm = ({ group, pending, onSave, onCancel }: IProps): ReactE
           invalid={(locale) => Boolean(errors.translations?.[locale])}
         />
         <div className="grid grid-cols-2 gap-3">
-          {(["minSelections", "maxSelections"] as const).map((name) => (
+          {selectionFields.map((name) => (
             <label
               key={name}
               className="space-y-1.5 text-sm"
@@ -112,6 +116,9 @@ const ModifierGroupForm = ({ group, pending, onSave, onCancel }: IProps): ReactE
             {t("modifierLimitsInvalid")}
           </p>
         )}
+        <p className="text-xs text-muted-foreground">
+          {t(group ? "modificationDefaultHint" : "modificationCreateHint")}
+        </p>
       </fieldset>
       <div className="flex gap-2">
         <Button

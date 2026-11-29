@@ -1,6 +1,10 @@
 import { getFixtureImageUrl } from "./getFixtureImageUrl.mjs"
 
-export const getCatalogFixtureResponse = (url, { menu, locations, restaurantId }, invalid) => {
+export const getCatalogFixtureResponse = (
+  url,
+  { menu, locations, restaurantId },
+  { invalidResponse, categoryImagesSupported }
+) => {
   const base = `/v1/admin/restaurants/${restaurantId}`
   const menuPath = `${base}/menus/${menu.id}`
   const page = (rows) => {
@@ -29,7 +33,7 @@ export const getCatalogFixtureResponse = (url, { menu, locations, restaurantId }
     case menuPath: {
       const { id, internalName, active, locales, categories } = menu
 
-      return invalid
+      return invalidResponse
         ? {}
         : {
             id,
@@ -41,8 +45,10 @@ export const getCatalogFixtureResponse = (url, { menu, locations, restaurantId }
               sortOrder,
               visible,
               translations,
-              imageKey,
-              imageUrl: getFixtureImageUrl(imageKey),
+              ...(categoryImagesSupported && {
+                imageKey: imageKey ?? null,
+                imageUrl: getFixtureImageUrl(imageKey),
+              }),
             })),
           }
     }

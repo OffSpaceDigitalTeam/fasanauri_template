@@ -9,6 +9,7 @@ import type {
   modifierGroupWriteSchema,
   modifierOptionWriteSchema,
   modifierOptionSchema,
+  itemModificationDetailsSchema,
   modifierMutationResponseSchema,
   availabilityMutationResponseSchema,
   menuAvailabilityMutationResponseSchema,
@@ -30,6 +31,7 @@ export type TCatalogMutation = z.infer<typeof mutationSchema>
 export type TModifierGroupWrite = z.infer<typeof modifierGroupWriteSchema>
 export type TModifierOptionWrite = z.infer<typeof modifierOptionWriteSchema>
 export type TModifierOption = z.infer<typeof modifierOptionSchema>
+export type TItemModificationDetails = z.infer<typeof itemModificationDetailsSchema>
 export interface IApiIssue {
   path: string
   message: string

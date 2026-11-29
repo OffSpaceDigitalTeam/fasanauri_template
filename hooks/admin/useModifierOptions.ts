@@ -13,6 +13,7 @@ interface IState {
   group: IAdminModifierGroup
   revision: number
   options?: TModifierOption[]
+  shared?: boolean
   error?: string
 }
 
@@ -24,12 +25,13 @@ interface IReturn {
 
 export const useModifierOptions = (
   menuId: string,
+  itemId: string,
   group: IAdminModifierGroup | undefined,
   revision: number
 ): IReturn => {
   const [result, setResult] = useState<IState | null>(null)
   const { loadMenu } = useCompany()
-  const key = `${menuId}:${group?.id ?? ""}`
+  const key = `${menuId}:${itemId}:${group?.id ?? ""}`
   const current = result?.key === key ? result : null
   // a catalog reload replaces the verified group and requires a new option read.
   const refreshing = Boolean(group && (current?.group !== group || current?.revision !== revision))
@@ -43,10 +45,10 @@ export const useModifierOptions = (
     const controller = new AbortController()
     const load = async (): Promise<void> => {
       try {
-        const options = await requestModifierOptions(menuId, group.id, controller.signal)
+        const details = await requestModifierOptions(menuId, itemId, group.id, controller.signal)
 
         if (!controller.signal.aborted) {
-          setResult({ ...snapshot, options })
+          setResult({ ...snapshot, ...details })
         }
       } catch (error) {
         if (!controller.signal.aborted) {
@@ -66,12 +68,12 @@ export const useModifierOptions = (
     void load()
 
     return () => controller.abort()
-  }, [group, key, loadMenu, menuId, refreshing, revision])
+  }, [group, itemId, key, loadMenu, menuId, refreshing, revision])
 
   return {
     result: current,
     refreshing,
     replaceOptions: (updatedGroup, options) =>
-      setResult({ key, group: updatedGroup, revision, options }),
+      setResult({ key, group: updatedGroup, revision, options, shared: current?.shared }),
   }
 }

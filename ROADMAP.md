@@ -27,7 +27,8 @@ Storefront and staff admin for Pasanauri, localized in Georgian, English, and Ru
 - [x] Align OffSpace server variables and the published menu priceMinor contract.
 - [x] Fetch the first item batch and overview together, append later 20-item batches through Load more, and reuse fetched modifier details. Give Home, About, Cart, and Checkout separate loading layouts.
 - [x] Render responsive catalogue columns before measurements enable virtualization. Align initial virtual rows across server and client rendering at restored scroll positions. Default required modifiers while preserving saved combinations and selection limits. Keep new combinations at a minimum quantity of one and reserve removal for saved combinations. Regression tests pass. Interactive browser verification remains pending.
-- [x] Connect owner product and category image uploads and display their public URLs from OffSpace.
+- [x] Connect owner product image uploads and show category photo controls when OffSpace returns category image metadata.
+- [x] Manage modifications inside each product and use the existing selection rules for required defaults, optional extras, and ingredient choices.
 - [ ] Verify the deployed R2 bucket setup and agree the location gallery contract.
 - [ ] Approve addresses, schedules, maps, public contact information, social links, and legal text.
 

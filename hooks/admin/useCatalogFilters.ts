@@ -1,8 +1,10 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useSearchParams } from "next/navigation"
 
+import { SEARCH_DEBOUNCE_MS } from "@/constants"
+import { useSearchDraft } from "@/hooks/useSearchDraft"
 import type { ICategory } from "@/types/admin/category"
 
 interface IReturn {
@@ -13,21 +15,15 @@ interface IReturn {
   selectCategory: (category: string) => void
 }
 
-const SEARCH_DEBOUNCE_MS = 500
-
 export const useCatalogFilters = (categories: ICategory[]): IReturn => {
   const params = useSearchParams()
   const query = (params.get("search") ?? "").slice(0, 100).trim()
   const requestedCategory = params.get("category")
   const category = categories.find(({ id }) => id === requestedCategory)?.id ?? "all"
-  const [draft, setDraft] = useState({ source: query, value: query })
+  const { value: draftQuery, change: changeQuery, markPublished } = useSearchDraft(query)
 
-  if (draft.source !== query) {
-    setDraft({ source: query, value: query })
-  }
-
-  const draftQuery = draft.source === query ? draft.value : query
   const nextQuery = draftQuery.trim()
+
   useEffect(() => {
     if (nextQuery === query) {
       return
@@ -42,13 +38,13 @@ export const useCatalogFilters = (categories: ICategory[]): IReturn => {
         url.searchParams.delete("search")
       }
 
+      markPublished(nextQuery)
       window.history.replaceState(null, "", url)
     }, SEARCH_DEBOUNCE_MS)
 
     return () => window.clearTimeout(timer)
-  }, [nextQuery, query])
+  }, [markPublished, nextQuery, query])
 
-  const changeQuery = (value: string): void => setDraft({ source: query, value })
   const selectCategory = (value: string): void => {
     const url = new URL(window.location.href)
 

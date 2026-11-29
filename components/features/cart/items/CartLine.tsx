@@ -51,8 +51,8 @@ const CartLine = ({ line, showDescription = false, checkout = false }: IProps): 
         <CartAddedToast
           product={line.product}
           change={{ action: "removeFromOrder" }}
+          modifierOptionIds={line.modifierOptionIds}
           onClose={() => toast.dismiss(id)}
-          onOpen={() => openProduct(line)}
         />
       ),
       { duration: 5000 }

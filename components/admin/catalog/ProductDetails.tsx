@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react"
 import ProductSummary from "@/components/admin/catalog/ProductSummary"
-import ProductModifierGroups from "@/components/admin/catalog/ProductModifierGroups"
+import ModifierManager from "@/components/admin/catalog/ModifierManager"
 import type { IAdminModifierGroup } from "@/types/admin/api/catalog"
 import type { IProduct } from "@/types/admin/product"
 
@@ -30,7 +30,7 @@ const ProductDetails = ({
         available={available}
         applying={applying}
       />
-      <ProductModifierGroups
+      <ModifierManager
         key={product.id}
         product={product}
         groups={groups}

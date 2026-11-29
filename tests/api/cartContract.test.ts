@@ -157,6 +157,50 @@ test("checkout transmits no snapshot prices or contact data and applies checked 
   assert.equal(line.quantity, 2)
 })
 
+test("checkout rejects checked names that the cart cannot store", async (context) => {
+  const originalFetch = globalThis.fetch
+  context.after(() => {
+    globalThis.fetch = originalFetch
+  })
+
+  const product = createTestModifierProduct()
+  const option = product.modifierGroups[0].options[0]
+  const line = { product, modifierOptionIds: [option.id], quantity: 1 }
+  const total = product.priceTetri + option.priceDeltaTetri
+  const pricedOption = {
+    optionId: option.id,
+    optionName: option.name,
+    priceDeltaTetri: option.priceDeltaTetri,
+  }
+
+  const item = {
+    menuItemId: product.id,
+    itemName: product.name,
+    quantity: line.quantity,
+    unitPriceTetri: product.priceTetri,
+    modifiersTotalTetri: option.priceDeltaTetri,
+    lineTotalTetri: total,
+    options: [pricedOption],
+  }
+
+  for (const invalidItem of [
+    { ...item, itemName: "" },
+    { ...item, options: [{ ...pricedOption, optionName: "" }] },
+  ]) {
+    globalThis.fetch = async (): Promise<Response> =>
+      Response.json({
+        locationId: product.locationId,
+        menuId: getMockId("menu/main-menu"),
+        locale: "en",
+        currency: "GEL",
+        foodTotalTetri: total,
+        items: [invalidItem],
+      })
+
+    await assert.rejects(checkCartPrices([line], "en"))
+  }
+})
+
 test("checkout matches the same item in different configurations even when priced lines are reordered", async (context) => {
   const originalFetch = globalThis.fetch
   context.after(() => {

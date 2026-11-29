@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { revalidateTag } from "next/cache"
 import { getAdminContext } from "@/api/server/admin/getAdminContext"
+import { getItemModificationScope } from "@/api/server/admin/getItemModificationScope"
 import { assertSameOrigin } from "@/api/server/admin/assertSameOrigin"
 import { performCatalogMutation } from "@/api/server/admin/performCatalogMutation"
 import { ApiError } from "@/api/admin/apiError"
@@ -78,6 +79,19 @@ export const GET = async (request: Request): Promise<Response> => {
 
     if (params.has("groupId")) {
       const groupId = z.uuid().parse(params.get("groupId"))
+      const itemId = z
+        .uuid()
+        .optional()
+        .parse(params.get("itemId") ?? undefined)
+
+      if (itemId) {
+        const [scope, options] = await Promise.all([
+          getItemModificationScope(context, menuId, itemId, groupId),
+          readModifierOptions(context, menuId, groupId),
+        ])
+
+        return Response.json({ ...scope, options }, { headers })
+      }
 
       return Response.json(await readModifierOptions(context, menuId, groupId), { headers })
     }

@@ -34,7 +34,8 @@ export const previewMenuCatalog = (
       return appendMenuItems(menu, [{ ...command.data, id: PENDING_CREATION_ID, groupIds: [] }])
     case "updateItem":
     case "visibility":
-    case "itemModifierGroups": {
+    case "itemModifierGroups":
+    case "detachItemModification": {
       const item = menu.categories
         .flatMap((category) => category.items)
         .find(({ id }) => id === command.itemId)

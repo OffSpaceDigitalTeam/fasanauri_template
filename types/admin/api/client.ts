@@ -8,7 +8,7 @@ export type TCatalogRequest = (
   image?: File
 ) => Promise<TCatalogRequestResult>
 
-export type TBackendMethod = "GET" | "POST" | "PUT"
+export type TBackendMethod = "GET" | "POST" | "PUT" | "DELETE"
 export type TBackendClient = <T>(
   path: string,
   schema: ZodType<T>,

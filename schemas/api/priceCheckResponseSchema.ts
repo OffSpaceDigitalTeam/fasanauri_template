@@ -12,7 +12,7 @@ export const priceCheckResponseSchema = z
     items: z.array(
       z.object({
         menuItemId: z.uuid(),
-        itemName: z.string(),
+        itemName: z.string().min(1),
         quantity: z.number().int().positive(),
         unitPriceTetri: z.number().int().nonnegative(),
         modifiersTotalTetri: z.number().int().nonnegative(),
@@ -20,7 +20,7 @@ export const priceCheckResponseSchema = z
         options: z.array(
           z.object({
             optionId: z.uuid(),
-            optionName: z.string(),
+            optionName: z.string().min(1),
             priceDeltaTetri: z.number().int().nonnegative(),
           })
         ),

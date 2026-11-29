@@ -44,7 +44,9 @@ Menu locale is optional at the backend and defaults to the assigned location loc
 
 The published menu omits hidden categories and unavailable items/options and applies location availability overrides. Inactive or unassigned menus are unavailable. Do not add a client-side `available` assumption to omitted records.
 
-Prices and deltas are integer tetri. Display GEL after dividing by 100. `imageKey` is the storage key. OffSpace sends `imageUrl` as a public HTTPS URL or `null` on product summaries, product details, and categories in the menu overview. The app exposes it as `imageURL`. A missing product image shows a crossed-image icon, and a missing category image shows the shared admin grid icon.
+Prices and deltas are integer tetri. Display GEL after dividing by 100. `imageKey` is the storage key. OffSpace can send `imageUrl` as a public HTTPS URL or `null` on product summaries, product details, and categories in the menu overview. The app exposes it as `imageURL`. A missing product image shows a crossed-image icon, and a missing category image shows the shared admin grid icon.
+
+The frontend labels attached modifier groups as Modifications. OffSpace supplies choice order and selection limits. A new customer selection starts with the first available choices up to each minimum. An included ingredient can use a required single choice such as With peppers or No peppers, both at zero extra cost. OffSpace can validate and carry the selected choice ID through pricing.
 
 Owners can save a product with a photo through multipart `POST /api/admin`. After saving the product, the server forwards the single `file` to `POST /v1/admin/restaurants/:restaurantId/menus/:menuId/items/:itemId/image` with the staff token. OffSpace attaches the resulting `imageKey` to the item. JPEG, PNG, and WebP are supported up to 5 MiB. OffSpace needs a public R2 bucket origin to return a display URL.
 

@@ -4,13 +4,9 @@ import type { IModifierGroup } from "@/types/api/catalog"
 export const getInitialModifierSelection = (
   groups: IModifierGroup[],
   optionIds: string[],
-  startEmpty = false
+  startNewSelection = false
 ): string[] => {
-  if (startEmpty) {
-    return []
-  }
-
-  if (validateModifierSelection(groups, optionIds)) {
+  if (!startNewSelection && validateModifierSelection(groups, optionIds)) {
     return [...optionIds]
   }
 

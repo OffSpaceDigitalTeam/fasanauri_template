@@ -28,6 +28,8 @@ Supabase session cookies use `HttpOnly` and `SameSite=Lax`. Production cookies a
 
 The server derives the restaurant and role from OffSpace. Route and query IDs select records within that scope. Each write checks the targeted menu, item, category, modifier group or option, and location assignment as applicable. An all-location availability change derives every destination from the restaurant's current menu assignments. The backend checks membership and the assigned menu for each write.
 
+Product-scoped modification edits verify that the target group belongs to the item and reject changes when that group is attached to other items. Removing a modification replaces the selected item's attachments with the remaining IDs. A newly created group starts unattached until its scoped item write succeeds.
+
 ### Admin requests and responses
 
 - `GET /api/admin` authenticates the staff user and validates the requested UUIDs, paging, and supported locale for search. `POST /api/admin` also requires an exact same-origin `Origin` header and rejects cross-site requests. It accepts JSON commands up to 64 KiB. For owner product or category saves with an image, it accepts bounded multipart data with the validated command and one JPEG, PNG, or WebP file up to 5 MiB. OffSpace validates the file signature and the scoped record before writing to the restaurant's R2 bucket.

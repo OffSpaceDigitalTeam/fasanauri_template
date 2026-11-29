@@ -27,3 +27,16 @@ test("an early order click waits for review when the item has modifier choices",
     false
   )
 })
+
+test("an early order click applies when details contain only groups with no selectable options", () => {
+  const requested = { product: createTestProduct(), quantity: 3, modifierOptionIds: [] }
+  const [group] = createTestModifierProduct().modifierGroups
+
+  for (const hiddenGroup of [
+    { ...group, minSelections: 0, options: [] },
+    { ...group, minSelections: 0, maxSelections: 0 },
+  ]) {
+    const product = createTestProduct({ modifierGroups: [hiddenGroup] })
+    assert.equal(canApplyPendingProductOrder(requested, { ...requested, product }), true)
+  }
+})

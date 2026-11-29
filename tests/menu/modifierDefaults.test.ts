@@ -24,13 +24,40 @@ test("saved combinations take precedence over defaults", () => {
   assert.deepEqual(getInitialModifierSelection(modifierGroups, selected), selected)
 })
 
-test("a new selection for an item in the cart starts empty, including required groups", () => {
+test("a new selection for an item in the cart uses defaults instead of the saved choices", () => {
   const { modifierGroups } = createTestModifierProduct()
   const saved = [modifierGroups[0].options[1].id]
   const selection = getInitialModifierSelection(modifierGroups, saved, true)
-  assert.deepEqual(selection, [])
-  assert.equal(validateModifierSelection(modifierGroups, selection), false)
+  assert.deepEqual(selection, [modifierGroups[0].options[0].id])
+  assert.equal(validateModifierSelection(modifierGroups, selection), true)
   assert.deepEqual(getInitialModifierSelection(modifierGroups, saved), saved)
+})
+
+test("an included ingredient can be replaced with a no-cost removal independently of extras", () => {
+  const product = createTestModifierProduct()
+  const [ingredient] = product.modifierGroups
+  ingredient.name = "Peppers"
+  ingredient.options[0].name = "With peppers"
+  ingredient.options[1] = { ...ingredient.options[1], name: "No peppers", priceDeltaTetri: 0 }
+  const extras = {
+    ...ingredient,
+    id: "extras-group",
+    name: "Extras",
+    minSelections: 0,
+    options: [{ ...ingredient.options[0], id: "cheese", name: "Cheese", priceDeltaTetri: 200 }],
+  }
+
+  product.modifierGroups.push(extras)
+  const withPeppers = getInitialModifierSelection(product.modifierGroups, [])
+  const noPeppers = [ingredient.options[1].id]
+
+  assert.deepEqual(withPeppers, [ingredient.options[0].id])
+  assert.deepEqual(getInitialModifierSelection(product.modifierGroups, noPeppers), noPeppers)
+  assert.equal(validateModifierSelection(product.modifierGroups, [...noPeppers, "cheese"]), true)
+  assert.equal(
+    getCartLineUnitPrice({ product, modifierOptionIds: [...noPeppers, "cheese"], quantity: 1 }),
+    product.priceTetri + 200
+  )
 })
 
 test("defaults satisfy every required group and leave optional groups empty", () => {

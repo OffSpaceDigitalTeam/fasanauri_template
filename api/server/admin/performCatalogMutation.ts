@@ -2,9 +2,11 @@ import "server-only"
 
 import { z } from "zod"
 import { ApiError } from "@/api/admin/apiError"
+import { attachCreatedModification } from "@/api/server/admin/attachCreatedModification"
 import { prepareMutation } from "@/api/server/admin/prepareMutation"
 import { readAdminItemPages } from "@/api/server/admin/readAdminItemPages"
 import { readBackendPages } from "@/api/server/admin/readBackendPages"
+import { readCatalogMutationScope } from "@/api/server/admin/readCatalogMutationScope"
 import { readMenuCatalog } from "@/api/server/admin/readMenuCatalog"
 import { readModifierOptions } from "@/api/server/admin/readModifierOptions"
 import { setMenuItemAvailability } from "@/api/server/admin/setMenuItemAvailability"
@@ -13,7 +15,6 @@ import {
   availabilityMutationResponseSchema,
   locationSummarySchema,
   modifierGroupSchema,
-  offspaceMenuOverviewSchema,
 } from "@/schemas/admin/api/catalogSchema"
 import type { IAdminContext } from "@/types/admin/api/adminContext"
 import type { TCatalogMutation, TCatalogRequestResult } from "@/types/admin/api/backend"
@@ -54,24 +55,8 @@ export const performCatalogMutation = async (
   const categoryWrite = operation === "createCategory" || operation === "updateCategory"
   const groupWrite = operation === "createModifierGroup" || operation === "updateModifierGroup"
   const optionWrite = operation === "createModifierOption" || operation === "updateModifierOption"
-  const [overview, itemPage, modifierGroups] = await Promise.all([
-    groupWrite || optionWrite ? undefined : client(menuPath, offspaceMenuOverviewSchema),
-    "itemId" in command
-      ? readAdminItemPages(context, menuId, { itemId: command.itemId })
-      : undefined,
-    "groupId" in command || operation === "itemModifierGroups"
-      ? readBackendPages(client, groupsPath, modifierGroupSchema)
-      : [],
-  ])
-
-  if (overview && overview.id !== menuId) {
-    throw new ApiError(502, "apiInvalidResponse")
-  }
-
-  const categories = (overview?.categories ?? []).map((category) => ({
-    ...category,
-    items: itemPage?.items.filter((item) => item.categoryId === category.id) ?? [],
-  }))
+  const scope = await readCatalogMutationScope(context, command, Boolean(image))
+  const { categories, modifierGroups } = scope
 
   if (operation === "menuAvailability") {
     const { itemId, available } = command
@@ -90,13 +75,7 @@ export const performCatalogMutation = async (
       ? await readModifierOptions(context, menuId, command.groupId)
       : []
 
-  const mutation = prepareMutation(
-    command,
-    { id: menuId, categories, modifierGroups },
-    context.locations,
-    options,
-    Boolean(image)
-  )
+  const mutation = prepareMutation(command, scope, context.locations, options, Boolean(image))
 
   const expectedId =
     operation === "updateItem"
@@ -106,6 +85,7 @@ export const performCatalogMutation = async (
         : undefined
 
   let savedId: string | undefined
+  let createdModificationId: string | undefined
 
   try {
     const writePath = `${path}${mutation.path}`
@@ -133,7 +113,7 @@ export const performCatalogMutation = async (
         .or(z.object({ itemId: z.uuid(), groupIds: z.array(z.uuid()) }))
         .refine(
           (result) =>
-            (!itemWrite && !categoryWrite) ||
+            (!itemWrite && !categoryWrite && operation !== "createModifierGroup") ||
             ("id" in result && (expectedId === undefined || result.id === expectedId))
         ),
       mutation.method,
@@ -142,6 +122,11 @@ export const performCatalogMutation = async (
 
     if ((itemWrite || categoryWrite) && "id" in saved) {
       savedId = saved.id
+    }
+
+    if (operation === "createModifierGroup" && command.itemId && "id" in saved) {
+      await attachCreatedModification(context, menuId, command.itemId, saved.id)
+      createdModificationId = saved.id
     }
   } catch (error) {
     if (!(error instanceof ApiError) || error.status >= 500) {
@@ -167,7 +152,7 @@ export const performCatalogMutation = async (
       : undefined
 
   try {
-    if (groupWrite) {
+    if (groupWrite && !createdModificationId) {
       return {
         menuId,
         modifierGroups: await readBackendPages(client, groupsPath, modifierGroupSchema),
@@ -188,7 +173,7 @@ export const performCatalogMutation = async (
       readAdminItemPages(context, menuId, { through: offset })
     )
 
-    return imageUploadFailure ? { ...catalog, imageUploadFailure } : catalog
+    return { ...catalog, imageUploadFailure, createdModificationId }
   } catch {
     // the mutation may have committed. prevent blind creation retries.
     throw new ApiError(503, "apiSavedReload")

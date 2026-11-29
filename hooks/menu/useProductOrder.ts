@@ -19,7 +19,7 @@ interface IOptions {
   product: IProduct
   active: boolean
   editing: boolean
-  startEmpty: boolean
+  startNewSelection: boolean
   detailsPending: boolean
   initialOptionIds: string[]
   onAdded: () => void
@@ -46,7 +46,7 @@ export const useProductOrder = ({
   product,
   active,
   editing,
-  startEmpty,
+  startNewSelection,
   detailsPending,
   initialOptionIds,
   onAdded,
@@ -62,13 +62,17 @@ export const useProductOrder = ({
 
   const optionIds =
     selectedOptions ??
-    getInitialModifierSelection(product.modifierGroups, initialOptionIds, startEmpty)
+    getInitialModifierSelection(product.modifierGroups, initialOptionIds, startNewSelection)
 
-  const originalOptionIds = startEmpty
+  const hasModifications = product.modifierGroups.some(
+    ({ options, maxSelections }) => options.length > 0 && maxSelections > 0
+  )
+
+  const originalOptionIds = startNewSelection
     ? null
     : editing
       ? initialOptionIds
-      : product.modifierGroups.length === 0
+      : !hasModifications
         ? []
         : null
 

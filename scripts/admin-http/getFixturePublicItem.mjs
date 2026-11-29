@@ -17,6 +17,36 @@ export const getFixturePublicItem = ({ menu, location }, itemId, locale) => {
   }
 
   const { id, categoryId, priceMinor, imageKey, sortOrder } = item
+  const modifierGroups = item.groupIds.flatMap((groupId, index) => {
+    const group = menu.modifierGroups.find(({ id }) => id === groupId)
+
+    if (!group) {
+      return []
+    }
+
+    const options = group.options
+      .filter(({ available }) => available)
+      .sort(
+        (first, second) => first.sortOrder - second.sortOrder || first.id.localeCompare(second.id)
+      )
+      .map(({ id, translations, priceDeltaTetri, sortOrder }) => ({
+        id,
+        name: translations[locale],
+        priceDeltaTetri,
+        sortOrder,
+      }))
+
+    return [
+      {
+        id: group.id,
+        name: group.translations[locale],
+        minSelections: group.minSelections,
+        maxSelections: group.maxSelections,
+        sortOrder: index,
+        options,
+      },
+    ]
+  })
 
   return {
     id,
@@ -26,6 +56,6 @@ export const getFixturePublicItem = ({ menu, location }, itemId, locale) => {
     imageUrl: getFixtureImageUrl(imageKey),
     sortOrder,
     ...translation,
-    modifierGroups: [],
+    modifierGroups,
   }
 }

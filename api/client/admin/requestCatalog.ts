@@ -3,16 +3,16 @@ import {
   adminItemPageSchema,
   availabilityMutationResponseSchema,
   catalogResponseSchema,
+  itemModificationDetailsSchema,
   menuAvailabilityMutationResponseSchema,
   modifierMutationResponseSchema,
-  modifierOptionSchema,
 } from "@/schemas/admin/api/catalogSchema"
 import { ApiError } from "@/api/admin/apiError"
 import type {
   TAdminItemPage,
   TCatalogMutation,
   TCatalogRequestResult,
-  TModifierOption,
+  TItemModificationDetails,
 } from "@/types/admin/api/backend"
 import type { TLocale } from "@/types/locale"
 
@@ -78,6 +78,13 @@ const getResponseSchema = (command?: TCatalogMutation): z.ZodType<TCatalogReques
         ({ itemId, available }) => itemId === command.itemId && available === command.available
       )
     case "createModifierGroup":
+      return command.itemId
+        ? catalogResponseSchema.refine(
+            ({ createdModificationId, menu }) =>
+              Boolean(createdModificationId) &&
+              menu.modifierGroups.some(({ id }) => id === createdModificationId)
+          )
+        : modifierMutationResponseSchema
     case "updateModifierGroup":
       return modifierMutationResponseSchema
     case "createModifierOption":
@@ -169,12 +176,18 @@ export const requestCatalogSearch = async (
 
 export const requestModifierOptions = async (
   menuId: string,
+  itemId: string,
   groupId: string,
   signal: AbortSignal
-): Promise<TModifierOption[]> => {
-  const value = await readResponse(new URLSearchParams({ menuId, groupId }), undefined, signal)
-  const parsed = z
-    .array(modifierOptionSchema.refine((option) => option.groupId === groupId))
+): Promise<TItemModificationDetails> => {
+  const value = await readResponse(
+    new URLSearchParams({ menuId, itemId, groupId }),
+    undefined,
+    signal
+  )
+
+  const parsed = itemModificationDetailsSchema
+    .refine(({ options }) => options.every((option) => option.groupId === groupId))
     .safeParse(value)
 
   if (!parsed.success) {

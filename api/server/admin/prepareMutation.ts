@@ -1,5 +1,6 @@
 import { ApiError } from "@/api/admin/apiError"
 import { itemWriteSchema } from "@/schemas/admin/api/catalogSchema"
+import { MAX_PRODUCT_MODIFICATIONS } from "@/constants/admin/catalogPagination"
 import type {
   TBackendMenu,
   TBackendLocation,
@@ -28,7 +29,7 @@ export const prepareMutation = (
   const items = menu.categories.flatMap((category) => category.items)
   const item = "itemId" in command ? items.find((entry) => entry.id === command.itemId) : undefined
 
-  if ("itemId" in command && !item) {
+  if ("itemId" in command && command.itemId && !item) {
     throw new ApiError(404, "apiNotFound")
   }
 
@@ -109,10 +110,32 @@ export const prepareMutation = (
         method: "PUT",
         body: { groupIds: command.groupIds },
       }
+    case "detachItemModification": {
+      if (!item?.groupIds.includes(command.groupId)) {
+        throw new ApiError(404, "apiNotFound")
+      }
+
+      return {
+        path: `${base}/items/${item.id}/modifier-groups`,
+        method: "PUT",
+        body: { groupIds: item.groupIds.filter((id) => id !== command.groupId) },
+      }
+    }
+
     case "createCategory":
       return { path: `${base}/categories`, method: "POST", body: command.data }
-    case "createModifierGroup":
+    case "createModifierGroup": {
+      if (item && item.groupIds.length >= MAX_PRODUCT_MODIFICATIONS) {
+        throw new ApiError(409, "apiTooManyModifications")
+      }
+
+      if (item && command.data.minSelections !== 0) {
+        throw new ApiError(400, "apiValidation")
+      }
+
       return { path: `${base}/modifier-groups`, method: "POST", body: command.data }
+    }
+
     case "updateModifierGroup":
       return {
         path: `${base}/modifier-groups/${command.groupId}`,
