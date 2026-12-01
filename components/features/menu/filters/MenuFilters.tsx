@@ -90,7 +90,7 @@ const MenuFilters = ({ categories, loading }: IProps): ReactElement => {
         className={cn(
           "site-container grid items-center gap-2 py-2",
           collapsed
-            ? "grid-cols-[minmax(7rem,2fr)_minmax(0,3fr)_auto] xl:grid-cols-[28rem_minmax(0,1fr)_auto]"
+            ? "grid-cols-[auto_minmax(0,1fr)_auto] md:grid-cols-[minmax(7rem,2fr)_minmax(0,3fr)_auto] xl:grid-cols-[28rem_minmax(0,1fr)_auto]"
             : "grid-cols-[minmax(0,1fr)_auto]"
         )}
       >
