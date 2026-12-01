@@ -7,7 +7,7 @@ import { useCheckout } from "@/hooks/checkout/useCheckout"
 import { useTranslations } from "next-intl"
 
 import CartItems from "@/components/features/cart/items/CartItems"
-import OrderFlow from "@/components/features/checkout/OrderFlow"
+import OrderFlowDropdown from "@/components/features/checkout/OrderFlowDropdown"
 import OrderNotificationPermission from "@/components/features/orders/notifications/OrderNotificationPermission"
 import CheckoutTotal from "@/components/features/checkout/CheckoutTotal"
 import CheckoutForm from "@/components/features/checkout/form/CheckoutForm"
@@ -75,28 +75,6 @@ const CheckoutContent = (): ReactElement => {
     >
       {/* keeps the columns close together and lets the document own scrolling. */}
       <div className={CHECKOUT_GRID_CLASS_NAME}>
-        <div className="space-y-4">
-          <section
-            aria-label={t("details")}
-            className="rounded-xl border bg-background p-5"
-          >
-            <h1 className="mb-4 text-3xl font-semibold">{t("title")}</h1>
-            <h2 className="mb-4 text-lg font-medium">{t("details")}</h2>
-            <CheckoutForm
-              onComplete={complete}
-              disabled={!ready || count === 0}
-            />
-          </section>
-          {error && (
-            <p
-              role="alert"
-              className="text-sm text-destructive"
-            >
-              {t(error)}
-            </p>
-          )}
-          <CheckoutTotal />
-        </div>
         <section
           aria-label={t("summary")}
           className="w-full min-w-0"
@@ -112,12 +90,31 @@ const CheckoutContent = (): ReactElement => {
             </PlaceLink>
           )}
         </section>
-        <aside
-          aria-label={t("orderInformation")}
-          className="min-w-0 rounded-xl border bg-card p-5 md:col-span-2 lg:col-span-1"
-        >
-          <OrderFlow />
-        </aside>
+        <div className="space-y-4">
+          <section
+            aria-label={t("details")}
+            className="rounded-xl border bg-background p-5"
+          >
+            <h1 className="mb-4 text-3xl font-semibold">{t("title")}</h1>
+            <h2 className="mb-4 text-lg font-medium">{t("details")}</h2>
+            <CheckoutForm
+              onComplete={complete}
+              disabled={!ready || count === 0}
+            />
+          </section>
+
+          {error && (
+            <p
+              role="alert"
+              className="text-sm text-destructive"
+            >
+              {t(error)}
+            </p>
+          )}
+          <CheckoutTotal />
+        </div>
+
+        <OrderFlowDropdown />
       </div>
     </main>
   )
