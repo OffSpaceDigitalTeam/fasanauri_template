@@ -19,7 +19,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.6",
-    "@offspacedigital/api-client": "^0.3.0",
+    "@offspacedigital/api-client": "file:vendor/offspacedigital-api-client-0.4.0.tgz",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-virtual": "^3.14.26",

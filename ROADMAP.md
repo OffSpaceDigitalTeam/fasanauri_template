@@ -44,6 +44,9 @@ The catalog audit covers restaurant identity, location reads, menu metadata, pag
 
 ## 3. Connect review, payment, and delivery
 
+- [x] Move BOG merchant values to each frontend deployment's server-only environment and pass them transiently through the server-side OffSpace library for a gated authentication test. Remove the backend credential store with pending migration `0013`.
+- [ ] Add a secure credential supply path for callback reconciliation and refunds, with bank approval for the operating arrangement. Keep ordering disabled until the complete paid-order workflow is tested.
+
 - [ ] Connect restaurant review decisions to the admin Orders workspace.
 - [ ] Obtain a delivery quote and bind customer confirmation to the exact final amount.
 - [ ] Confirm payment provider and settlement currency, verify payment events, and handle retries idempotently.

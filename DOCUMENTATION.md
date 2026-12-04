@@ -55,9 +55,11 @@ Reloading the catalog picks up branch reassignments and refreshes open modifier 
 
 Supabase verifies the staff identity. OffSpace checks active membership for the configured restaurant and authorizes each operation. The app keeps the website token and staff token at the server boundary and serves admin data with `no-store`. Admin writes require a same-origin request and validate body size, input fields, the staff role, and the requested resource scope. Product and category saves with a photo use multipart form data. See [session handling, permissions, and deployment configuration](docs/security.md).
 
+The restaurant's BOG environment, merchant ID, client ID, and client secret are server-only deployment settings. The owner-only authentication test forwards only the OAuth values through the OffSpace server client for one backend request. Neither the browser nor the backend database stores them. The backend's pending migration `0013` removes its former credential table. This test does not enable checkout; callback, reconciliation, booking, and refund orchestration are still required.
+
 ## Verification
 
-Verified 2026-11-29T04:41:26+04:00, Asia/Tbilisi. Type checks, 205 unit tests, and the production build passed. Repository-wide formatting and lint checks report pre-existing issues in `.catalog-toast-browser-check.mjs`. Lint passed when excluding that script. The test runner used a process-local workaround for a Windows user-information error.
+Verified 2026-12-04T17:49:47+04:00, Asia/Tbilisi. Type checking, 205 frontend tests, focused lint for the new server files, and a production webpack build passed. The backend passed 44 tests, and the updated OffSpace library passed 13 tests. Repository-wide formatting and lint still fail on the pre-existing `.catalog-toast-browser-check.mjs`. The default Turbopack build could not bind a local port in this execution environment; webpack completed the production build.
 
 Production HTTP checks against isolated Supabase and OffSpace services covered staff access, catalog scope, attachment recovery, and shared modification protection. Category editing passed with and without category image metadata. Image uploads, retry, availability at two locations, and storefront cache expiry also passed.
 

@@ -6,6 +6,8 @@ The storefront supports guest browsing. Existing staff sign in at `/admin` using
 
 Keep `OFFSPACE_BACKEND_API_URL`, `OFFSPACE_BACKEND_RESTAURANT_TOKEN`, `SUPABASE_URL`, and `SUPABASE_PUBLISHABLE_KEY` in the server runtime. Use an ignored `.env.local` for development and the deployment's secret configuration in production. Keep credentials out of `NEXT_PUBLIC_*`, browser props, logs, and response bodies. The frontend uses the Supabase project's publishable key, and database and Supabase administrative credentials belong to the backend. See [.env.example](../.env.example).
 
+Each restaurant frontend deployment owns `BOG_ENVIRONMENT`, `BOG_MERCHANT_ID`, `BOG_CLIENT_ID`, and `BOG_CLIENT_SECRET` in that same server-only secret store. The owner-only same-origin `/api/admin/bog/verify-authentication` route reads them at request time, confirms staff identity and owner membership, and uses the server-side API client to forward only the OAuth values to the backend. Its response contains only the authentication result. The backend neither stores these values nor returns them. Use HTTPS between the website server and backend outside local development. Bank approval for this transient transfer remains required before live use.
+
 The browser calls same-origin `/api` handlers. The Next.js server sends the restaurant website token to OffSpace for public catalog data, food price checks, and restaurant identity. Protected OffSpace calls use the signed-in staff user's Supabase access token. The staff client accepts HTTPS service origins and permits HTTP on loopback for local development. Deploy the storefront and admin over HTTPS and preserve the public origin through the reverse proxy for same-origin write checks.
 
 ## Staff access

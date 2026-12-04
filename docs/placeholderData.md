@@ -35,3 +35,5 @@ Current cart selections persist locally; invalid data resets. The browser estima
 ## Still unavailable
 
 The backend's initial unpaid order routes are gated pending completion of customer approval and payment. Live order submission stays disabled. Guest ownership and recovery, courier booking and tracking, and background notifications remain open integration work. The admin workspace reads and writes the configured OffSpace catalog using the verified staff session. Admin Orders reports the current ordering-data status.
+
+BOG credentials are configured only in the frontend server environment. An owner can trigger a gated server-side authentication test through the OffSpace library; it proves OAuth access only and does not store credentials or enable payment. The backend still lacks checkout, callback receipt processing, reconciliation, courier booking, and refund orchestration. Migration `0013` in the backend removes its former credential table and has not been applied here.
